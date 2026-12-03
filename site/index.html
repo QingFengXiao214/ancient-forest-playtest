@@ -1,0 +1,2621 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>怪物猎人 世界 · 古代树森林</title>
+  <style>:root {
+  color-scheme: dark;
+  --canvas: #141b17;
+  --panel: #1e2721;
+  --raised: #263027;
+  --line: #3d4939;
+  --warm-line: #665337;
+  --ink: #f3eddf;
+  --muted: #b7c0b0;
+  --subtle: #98a594;
+  --gold: #e8c48c;
+  --gold-dark: #cda065;
+  --teal: #88c5bc;
+  --red: #be6e53;
+  --sans: "Source Sans 3","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --serif: Cinzel,"Noto Serif CJK SC","Songti SC",STSong,Georgia,serif;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { background:var(--canvas); scroll-padding-top:78px; }
+body {
+  margin:0; color:var(--ink); font:15px/1.6 var(--sans);
+  background:radial-gradient(ellipse at 22% 0%,#253326 0%,transparent 55rem),var(--canvas);
+  min-inline-size:300px;
+}
+button,input { font:inherit; }
+button { color:inherit; cursor:pointer; }
+button:disabled { cursor:default; }
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible {
+  outline:2px solid var(--gold); outline-offset:3px;
+}
+img { max-width:100%; vertical-align:middle; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3 { line-height:1.27; text-wrap:balance; }
+h1,h2 { font-family:var(--serif); }
+small { font-size:.76rem; }
+.skip { position:absolute; z-index:9; background:var(--gold); color:#1a1c16; transform:translateY(-130%); padding:8px 12px; }
+.skip:focus { transform:translateY(0); }
+.topbar {
+  background:#171f19; border-bottom:1px solid #3d4938; position:sticky; top:0; z-index:3;
+}
+.top-inner {
+  width:min(1320px,calc(100% - 52px)); min-height:66px; margin:auto;
+  display:grid; grid-template-columns:minmax(230px,1fr) 1fr minmax(84px,1fr); align-items:center; gap:20px;
+}
+.brand,.nav-tab,.mini-card,.back,.hunter-board-label button {
+  background:none; border:0; padding:0; color:inherit; display:inline-flex; align-items:center; gap:8px;
+}
+.brand { justify-self:start; gap:11px; text-align:left; }
+.brand b { display:block; line-height:1.22; font-family:var(--serif); letter-spacing:.065em; }
+.brand small { display:block; color:var(--subtle); font:600 .57rem/1.6 var(--sans); letter-spacing:.13em; white-space:nowrap; }
+.brand .icon { width:40px; height:40px; }
+nav { display:flex; justify-content:center; gap:6px; align-items:stretch; align-self:stretch; }
+.nav-tab {
+  min-height:44px; padding:3px 14px; white-space:nowrap; border-bottom:2px solid transparent; color:var(--muted); font-size:.9rem;
+}
+.nav-tab.active { color:var(--gold); border-color:var(--gold-dark); background:#ffffff05; }
+.nav-tab:hover { background:#ffffff08; color:var(--ink); }
+.nav-tab .icon { width:20px; height:20px; }
+.settings { position:relative; justify-self:end; align-self:center; }
+.settings>summary {
+  cursor:pointer; list-style:none; border:1px solid var(--line); border-radius:6px;
+  color:var(--muted); padding:5px 12px; white-space:nowrap;
+}
+.settings>summary::marker,.settings>summary::-webkit-details-marker { display:none; }
+.settings-content {
+  position:absolute; right:0; top:calc(100% + 8px); z-index:5; padding:14px; width:min(276px,calc(100vw - 24px));
+  background:var(--panel); border:1px solid var(--line); box-shadow:0 12px 35px #0008; border-radius:8px;
+}
+.settings-content p { color:var(--muted); font-size:.85rem; margin-bottom:10px; }
+.settings-content .btn { margin:4px 4px 0 0; }
+.art-preload { padding:0 0 11px; margin-bottom:11px; border-bottom:1px solid var(--line); }
+.art-preload label { display:flex; align-items:center; gap:8px; font-size:.88rem; cursor:pointer; }
+.art-preload input,.art-preload progress { accent-color:var(--gold); }
+.art-preload progress { width:100%; height:8px; margin:8px 0 2px; }
+.art-preload p { margin:4px 0 0; }
+.surface { width:min(1200px,calc(100% - 56px)); margin:32px auto 54px; min-height:60vh; }
+.surface.in-game { width:min(1320px,calc(100% - 52px)); margin-top:22px; }
+.footer {
+  display:flex; gap:12px; justify-content:space-between; width:min(1200px,calc(100% - 56px)); margin:0 auto;
+  color:var(--subtle); border-top:1px solid var(--line); padding:18px 0 25px; font-size:.78rem;
+}
+.eyebrow { color:var(--gold); font:700 .72rem/1.5 var(--serif); letter-spacing:.19em; margin-bottom:8px; }
+.en { color:var(--subtle); font-family:var(--sans); display:block; font-size:.78rem; line-height:1.3; font-weight:500; }
+.zh { display:block; font-weight:700; }
+.muted { color:var(--subtle); font-size:.87rem; }
+.inline { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.icon { display:inline-block; height:25px; width:25px; object-fit:contain; flex:none; }
+.amount { display:inline-flex; align-items:center; gap:5px; color:var(--ink); white-space:nowrap; line-height:1; }
+.amount b { font-weight:700; font-variant-numeric:tabular-nums; }
+.amount .icon { height:22px; width:22px; }
+.btn {
+  max-width:100%; border:1px solid var(--line); border-radius:6px; padding:8px 13px;
+  background:#29352a; font-size:.91rem; line-height:1.35; font-weight:650; transition:background .12s,border-color .12s,filter .12s;
+}
+.btn:hover { background:#364537; border-color:#627452; }
+.btn.active { background:#374737; border-color:#93a373; color:var(--ink); }
+.btn.primary { background:#e0b77c; border-color:#f2cb94; color:#231d13; }
+.btn.primary:hover { background:#eed099; }
+.btn.bordered { background:#162219cc; border-color:#7a6e51; color:#f0dfc4; }
+.btn.ghost { background:transparent; }
+.btn.small { font-size:.8rem; padding:7px 11px; }
+.btn:disabled { opacity:.45; filter:saturate(.65); }
+.btn .icon { height:1.27em; width:1.27em; vertical-align:-.27em; }
+.panel { border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.section-head { margin-bottom:16px; }
+.section-head h2 { font-size:1.48rem; letter-spacing:.03em; }
+.section-head p { color:var(--muted); margin-top:5px; font-size:.92rem; }
+.page-intro { margin:8px 0 22px; }
+.page-intro h1 { font-size:clamp(32px,4.2vw,48px); }
+.page-intro>p:last-child { color:var(--muted); margin-top:9px; }
+.hero {
+  position:relative; overflow:hidden; min-height:338px; display:grid; align-items:center;
+  isolation:isolate; border:1px solid #5e6244; border-radius:11px;
+  box-shadow:0 14px 42px #090e0a55; background:#233326;
+}
+.hero-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.hero-cover+.hero-content { z-index:1; }
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#101912 5%,#152219f6 31%,#152219a0 53%,#15221907 79%),
+    linear-gradient(0deg,#060d09a8,transparent 51%);
+}
+.hero-content { padding:34px clamp(23px,5vw,76px); max-width:660px; }
+.hero h1 { font-size:clamp(39px,6.3vw,76px); letter-spacing:.055em; color:#f4edda; }
+.hero .eyebrow { font-size:.9rem; }
+.hero-sub { margin-top:12px; max-width:355px; color:#deead8; line-height:1.8; }
+.hero-actions { margin-top:23px; display:flex; flex-wrap:wrap; gap:10px; }
+.hero-actions .btn { padding:10px 18px; }
+.hero-monster {
+  position:absolute; right:5%; bottom:24px; display:flex; align-items:center; gap:11px; padding:9px 15px;
+  background:#101911dd; border:1px solid #d0ad7655; border-radius:8px; color:#f7e1b9;
+}
+.hero-monster span { font-weight:800; line-height:1.15; }
+.hero-monster small { display:block; color:#d0b98f; margin-top:5px; letter-spacing:.1em; font:600 .66rem/1.1 var(--serif); }
+.species-mark { width:53px; height:53px; object-fit:contain; border-radius:6px; }
+.mission-section { margin:28px 0 22px; }
+.task-head { display:flex; justify-content:space-between; align-items:end; gap:16px; }
+.camp-day { display:inline-flex; align-items:center; white-space:nowrap; gap:6px; color:var(--muted); font-size:.85rem; }
+.camp-day .icon { width:20px; height:20px; }
+.mission-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.mission-card {
+  min-width:0; padding:16px 18px; border:1px solid var(--line); border-radius:9px;
+  background:linear-gradient(130deg,#2c392a,var(--panel) 82%);
+}
+.mission-card.locked { background:#1d2720; }
+.mission-top { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:6px; color:var(--subtle); font-size:.79rem; }
+.mission-card h3 { font-size:1.2rem; }
+.mission-card .en { margin-top:3px; }
+.rank { display:inline; color:#e4bb81; font-size:.98em; letter-spacing:.055em; white-space:nowrap; text-shadow:0 1px 2px #000; }
+.rank-1 { color:#a9c4e9; }
+.rank-3 { color:#ed9b76; }
+.mission-stat { display:flex; gap:14px; margin-top:13px; font-size:.88rem; }
+.mission-actions { display:flex; flex-wrap:wrap; margin-top:13px; gap:8px; }
+.roster,.camp-bag,.journal,.smithy { padding:18px; margin-top:16px; }
+.forge-row { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:8px; margin:8px 0 0; padding:7px 0; border-top:1px solid var(--line); }
+.forge-row p { margin:4px 0; font-size:.82rem; color:var(--muted); }
+.forge-row .btn { margin-top:6px; }
+.forge-row .amount .icon { width:16px; height:16px; }
+.forge-row .amount { font-size:.77rem; }
+.hunter-tabs { display:flex; gap:8px; margin-bottom:12px; }
+.weapon-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin-bottom:5px; }
+.weapon-option {
+  display:flex; align-items:center; min-width:0; text-align:left; gap:9px; border:1px solid var(--line);
+  background:#19221c; padding:7px; border-radius:6px; transition:border .15s;
+}
+.weapon-option:hover { border-color:#8b9478; }
+.weapon-option.selected { border-color:var(--gold-dark); background:#30382a; }
+.weapon-option:disabled { opacity:.5; }
+.weapon-art { width:46px; height:64px; object-fit:cover; border-radius:3px; flex:none; }
+.weapon-copy { line-height:1.25; }
+.weapon-copy .description { display:block; margin-top:4px; font-size:.75rem; color:var(--muted); }
+.roster>.btn { margin-top:7px; }
+.inventory-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; text-align:left; }
+.inventory-columns>div { padding:12px; border:1px solid var(--line); border-radius:6px; background:#162019; }
+.inventory-columns h3 { margin-bottom:9px; font-size:1rem; }
+.inventory-columns h3 .icon { width:20px; height:20px; margin-right:4px; }
+.loot-list { display:flex; gap:7px; flex-wrap:wrap; }
+.loot-item { display:inline-flex; gap:5px; align-items:center; background:#29372b; border-radius:5px; padding:4px 7px; font-size:.8rem; color:#e9eadf; }
+.loot-item .icon { width:21px; height:21px; }
+.loot-item b { color:var(--gold); }
+.journal-row { display:grid; grid-template-columns:70px 1fr 1fr auto; gap:10px; border-top:1px solid var(--line); padding:8px 0; }
+.journal-row small { color:var(--subtle); }
+.lesson { display:grid; grid-template-columns:minmax(170px,220px) 1fr; gap:20px; padding:16px; }
+.lesson-path { display:flex; flex-direction:column; gap:7px; }
+.lesson-path .btn { display:flex; align-items:center; gap:10px; text-align:left; }
+.lesson-path .btn span {
+  display:grid; place-items:center; width:24px; height:24px; border-radius:50%;
+  border:1px solid #87704b; color:var(--gold); font-size:.78rem; flex:none;
+}
+.lesson-detail { display:grid; grid-template-columns:minmax(130px,200px) 1fr; gap:22px; align-items:center; padding:10px; }
+.lesson-detail h2 { font-size:clamp(23px,3.1vw,35px); }
+.lesson-visual { padding:12px; background:#121b15; border:1px solid var(--line); border-radius:8px; }
+.lesson-art { display:block; margin:auto; max-height:212px; max-width:100%; object-fit:contain; }
+.lesson-body { margin-top:7px; color:var(--muted); }
+.lesson-detail .inline { margin-top:14px; }
+.tip {
+  display:flex; gap:8px; align-items:center; color:#e8dfc1; background:#3a3523;
+  border:1px solid #615439; border-radius:6px; padding:8px 10px; font-size:.87rem; margin:10px 0;
+}
+.tip .icon { width:21px; height:21px; }
+.training-launch { margin-top:16px; padding:17px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.training-launch p { color:var(--muted); margin-top:4px; }
+.catalog-tools { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px; }
+.catalog-tools input { background:var(--panel); border:1px solid var(--line); border-radius:6px; color:var(--ink); padding:8px 12px; min-width:210px; }
+.catalog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr)); gap:13px; align-items:start; }
+.catalog-card { border:1px solid var(--line); border-radius:9px; padding:11px; background:var(--panel); }
+.catalog-card>.art-button { height:200px; width:100%; background:#151e17; }
+.catalog-card>.art-button img { max-height:100%; object-fit:contain; }
+.catalog-copy { margin-top:7px; }
+.catalog-card p,.empty { color:var(--muted); margin-top:7px; font-size:.85rem; }
+.catalog-card .card-key { margin-top:8px; }
+.art-button { border:0; padding:0; background:transparent; display:grid; place-items:center; border-radius:6px; overflow:hidden; min-width:0; }
+.art-button:hover { filter:brightness(1.1); }
+.art { display:block; max-width:100%; max-height:100%; vertical-align:middle; }
+.session-header { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:14px; }
+.session-title { display:flex; align-items:center; gap:12px; }
+.back { font-size:23px; color:var(--gold); padding:2px 8px; border:1px solid var(--warm-line); border-radius:6px; line-height:1.4; }
+.session-title h1 { font-size:clamp(25px,3.3vw,40px); letter-spacing:.025em; }
+.subtitle { display:flex; gap:8px; align-items:center; color:var(--muted); font-size:.84rem; }
+.subtitle>span:last-child:not(.rank) { font-size:.77rem; color:var(--subtle); }
+.session-counters { display:flex; align-items:center; gap:14px; padding:6px 9px; background:#1a251c; border:1px solid var(--line); border-radius:8px; flex-wrap:wrap; }
+.session-counters .amount { font-size:.93rem; }
+.session-counters .amount .icon { width:24px; height:24px; }
+.trail-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,330px); gap:15px; align-items:start; }
+.story { overflow:hidden; }
+.story-art { height:148px; position:relative; isolation:isolate; border-bottom:1px solid var(--line); }
+.story-art .hero-cover { object-position:center 37%; }
+.story-art::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#1e2721,#151d16a0 30%,transparent 75%); z-index:-1; }
+.story-art>.icon { height:64px; width:64px; position:absolute; bottom:10px; left:22px; border-radius:8px; }
+.story-content { padding:15px 22px 22px; }
+.story-content h2 { font-size:clamp(25px,4vw,36px); }
+.story-text { color:var(--muted); font-size:1.03rem; margin:8px 0 16px; }
+.trail-options { display:grid; gap:8px; }
+.trail-option { display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; padding:11px 13px; }
+.trail-option small { display:block; color:var(--subtle); }
+.option-cost { display:flex; justify-content:end; flex-wrap:wrap; gap:7px; }
+.trail-side { display:grid; gap:10px; }
+.trail-preview { position:relative; aspect-ratio:1.62; overflow:hidden; border:1px solid var(--line); border-radius:8px; }
+.mini-map { width:100%; height:100%; object-fit:cover; display:block; }
+.trail-preview-caption { position:absolute; bottom:0; width:100%; padding:7px; background:#101911d9; }
+.trail-kit { padding:12px; }
+.trail-kit h3 { font-size:.96rem; }
+.trail-kit h3 .icon { width:19px; height:19px; }
+.track-strip { display:flex; gap:5px; padding:6px 0 13px; flex-wrap:wrap; }
+.track-strip .icon { width:32px; height:32px; }
+.track-button .icon { width:47px; height:47px; }
+.track-button.selected { border-color:var(--gold); background:#514728; }
+.palico-select { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:520px; gap:12px; }
+.palico-select article { background:#16231a; border:1px solid var(--line); border-radius:7px; padding:9px; display:flex; flex-direction:column; align-items:stretch; gap:7px; }
+.palico-select .art-button { height:158px; }
+.palico-select .art-button img { height:100%; object-fit:contain; }
+.palico-select p { font-size:.84rem; color:var(--muted); flex:1; }
+.palico-select .btn .en { color:#493522; }
+.hunt-layout {
+  display:grid; grid-template-columns:minmax(0,1.14fr) minmax(300px,.9fr);
+  grid-template-areas:"map command" "map quarry" "hands hands";
+  grid-template-rows:auto 1fr auto; gap:11px 14px; align-items:start;
+}
+.hunt-layout>.map-panel { grid-area:map; }
+.hunt-layout>.command { grid-area:command; min-width:0; }
+.hunt-layout>.quarry { grid-area:quarry; min-width:0; }
+.hunt-layout>.hands-grid { grid-area:hands; margin-top:0; }
+.map-panel { background:#1a241d; border:1px solid var(--line); border-radius:9px; overflow:hidden; max-width:min(100%,670px); }
+.map-title { display:flex; justify-content:space-between; align-items:center; padding:7px 11px; color:var(--gold); font-size:.88rem; }
+.map-title span { color:var(--subtle); }
+.board { position:relative; display:block; width:100%; aspect-ratio:1; isolation:isolate; background:#2c3d29; }
+.map-picture { display:block; width:100%; height:100%; object-fit:fill; }
+.cell {
+  position:absolute; left:var(--x); top:var(--y); width:13.9%; height:13.9%;
+  transform:translate(-50%,-50%); background:none; border:0; padding:0; border-radius:50%;
+  display:grid; place-items:center; overflow:visible;
+}
+.cell:not(.valid) { pointer-events:none; }
+.cell.valid { border:2px solid #e6c481; background:#e3b66e33; box-shadow:inset 0 0 0 2px #191e16a0,0 0 0 1px #191e16a0; z-index:1; }
+.cell.valid:hover { background:#ecd09a77; }
+.cell .coord {
+  color:#261c0c; background:#f1d098; font-size:clamp(.53rem,1.08vw,.73rem); font-weight:750;
+  padding:0 4px; position:absolute; bottom:-4px; border-radius:3px; line-height:1.5;
+}
+.cell .terrain { width:75%; height:75%; object-fit:contain; position:absolute; opacity:.91; }
+.cell.enemy-cell { z-index:2; }
+.enemy-pin { width:75%; height:75%; display:grid; place-items:center; border-radius:50%; background:#382921; border:2px solid #e5aa68; box-shadow:0 1px 9px #000c; }
+.enemy-pin .icon { width:87%; height:87%; border-radius:50%; }
+.enemy-needle { position:absolute; inset:0; transform:rotate(var(--facing)); }
+.enemy-needle::before {
+  position:absolute; content:""; left:50%; top:-18%; transform:translateX(-50%);
+  border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:15px solid #ffd8a3;
+  filter:drop-shadow(0 1px 2px #170d03);
+}
+.hunter-stack { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.hunter-pin {
+  position:relative; display:grid; place-items:center; flex:none; width:67%; aspect-ratio:1; border-radius:50%;
+  background:#244637; border:2px solid #abdbb2; box-shadow:0 1px 6px #000d;
+}
+.hunter-pin+.hunter-pin { margin-left:-21%; }
+.hunter-pin.pin-1 { border-color:#b9d6ff; background:#24384c; }
+.hunter-pin.target { box-shadow:0 0 0 2px #f08060,0 1px 8px #000; }
+.hunter-pin .icon { width:96%; height:96%; }
+.hunter-pin i { position:absolute; font:750 .58rem/1.3 var(--sans); color:#131e16; background:#abdbb2; bottom:-2px; right:-1px; border-radius:2px; padding:0 3px; }
+.hunter-pin.pin-1 i { background:#b9d6ff; }
+.decoy-pin { position:absolute; left:0; top:0; width:46%; height:46%; border-radius:50%; background:#172329; z-index:1; }
+.decoy-pin .icon { width:100%; height:100%; }
+.map-legend { display:flex; flex-wrap:wrap; gap:6px 13px; padding:7px 8px; font-size:.76rem; color:var(--muted); }
+.map-legend .icon { width:17px; height:17px; }
+.command,.quarry { padding:13px; }
+.command { background:linear-gradient(128deg,#2d3929,#222c23 60%); border-color:#627353; }
+.command h2 { font-size:1.23rem; text-wrap:wrap; }
+.command-desc { color:var(--muted); font-size:.91rem; margin-top:5px; }
+.command-actions:not(:empty) { margin-top:10px; }
+.command-actions>.btn { margin:0 6px 5px 0; }
+.jump-hand { display:none; }
+.main-actions { align-items:stretch; }
+.main-actions .btn { min-height:36px; }
+.card-selected-copy { margin:0 0 10px; border-left:2px solid var(--gold-dark); padding:5px 9px; background:#17221a; }
+.card-selected-copy .en { display:inline; margin-left:6px; }
+.card-selected-copy p { margin:5px 0 0; font-size:.85rem; }
+.card-key { gap:9px; margin-top:5px; font-size:.82rem; }
+.card-key .icon { width:20px; height:20px; }
+.effect-brief { display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+.effect-brief .art-button { flex:none; width:61px; }
+.effect-brief p { color:var(--ink); font-size:.88rem; }
+.quarry-title { display:flex; align-items:center; gap:9px; }
+.quarry-title h2 { font-size:1.25rem; }
+.quarry-icon { width:44px; height:44px; object-fit:contain; border-radius:6px; }
+.mini-card { margin-left:auto; font-size:.76rem; color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:3px 6px; white-space:nowrap; }
+.mini-card .icon { width:17px; height:17px; }
+.hp-line { display:flex; gap:10px; align-items:center; margin:10px 0; font-size:.92rem; }
+.meter { height:7px; background:#111713; border:1px solid #534039; border-radius:9px; flex:1; overflow:hidden; }
+.meter span { display:block; height:100%; background:linear-gradient(90deg,#aa513e,#da9167); }
+.part-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.part-plain,.part-button { display:grid; grid-template-columns:auto 1fr; align-items:center; padding:5px; gap:4px; min-width:0; text-align:left; background:#19231b; border:1px solid var(--line); border-radius:5px; }
+.part-text { line-height:1.15; font-weight:700; font-size:.85rem; }
+.part-text small { display:block; color:var(--subtle); font-weight:500; font-size:.65rem; margin-top:2px; }
+.part-plain .icon,.part-button .icon { width:20px; height:20px; }
+.part-plain .amount,.part-button .amount { font-size:.73rem; }
+.part-plain .amount .icon,.part-button .amount .icon { width:16px; height:16px; }
+.part-button:not(:disabled) { border-color:var(--gold-dark); background:#3a3826; }
+.broken { border-color:#795540; }
+.monster-status { display:flex; flex-wrap:wrap; gap:8px; color:var(--muted); margin:5px 0; font-size:.8rem; }
+.monster-status .icon { width:18px; height:18px; }
+.behavior-slab { display:flex; gap:10px; align-items:center; margin-top:9px; border-top:1px solid var(--line); padding-top:9px; }
+.behavior-slab .beh-art { width:min(35%,132px); flex:none; border:1px solid #645747; }
+.behavior-slab strong { display:block; margin:2px 0; line-height:1.15; }
+.hands-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:13px; }
+.hunter-panel { min-width:0; padding:11px; }
+.hunter-panel.active-hunter { border-color:#979763; box-shadow:inset 0 3px 0 #b58d54; }
+.hunter-head { display:flex; align-items:center; gap:8px; justify-content:start; }
+.hunter-head h3 { font-size:1.02rem; }
+.hunter-head h3 span { color:var(--subtle); font-weight:500; font-size:.78rem; }
+.hunter-crest { display:grid; place-items:center; flex:none; height:37px; width:37px; border:1px solid #9cab88; border-radius:50%; background:#294837; }
+.hunter-crest.crest-1 { border-color:#7992ac; background:#2d4057; }
+.hunter-stats { display:flex; justify-content:end; flex:1; gap:6px 11px; flex-wrap:wrap; font-size:.8rem; }
+.hunter-stats .icon { height:20px; width:20px; }
+.hunter-board-label { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:.78rem; padding:7px 0 4px; }
+.hunter-board-label button,.hunter-board-label small { color:var(--subtle); font-size:.72rem; }
+.hunter-board-label button:hover { color:var(--gold); }
+.stamina { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+.stamina-slot {
+  position:relative; display:grid; place-items:center; min-height:38px; aspect-ratio:1.56;
+  border:1px dashed #526149; background:#141f17; overflow:hidden; border-radius:4px; color:var(--subtle);
+}
+.stamina-slot .art-button { width:100%; height:100%; position:absolute; inset:0; }
+.stamina-slot .art { width:100%; height:100%; object-fit:cover; object-position:center 27%; }
+.stamina-slot.face-up { border:1px solid #ac9064; background:#232923; }
+.stamina-slot.face-down { border:1px solid #68817c; }
+.stamina-slot small { z-index:1; position:absolute; bottom:0; right:0; background:#121d17cc; padding:0 3px; color:#ddd2b7; pointer-events:none; }
+.hand { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+.hand-card { border:1px solid #444c3f; border-radius:5px; background:#141c17; position:relative; min-width:0; }
+.hand-card.picked { outline:2px solid var(--gold); outline-offset:-1px; background:#554329; }
+.hand-select { display:block; width:100%; border:0; padding:0 0 3px; text-align:center; background:none; border-radius:5px; overflow:hidden; }
+.hand-select .card-face { display:block; width:100%; aspect-ratio:.707; object-fit:cover; }
+.hand-select span { display:block; padding:3px 1px 0; font-size:clamp(.58rem,1.22vw,.78rem); line-height:1.15; min-height:1.4em; overflow-wrap:anywhere; }
+.zoom {
+  position:absolute; right:1px; top:1px; display:grid; place-items:center; width:22px; height:22px;
+  border:1px solid #867556; border-radius:4px; background:#18251bea; color:#efdbb7; font-size:.8rem; padding:0;
+}
+.damage-result { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px; color:#e6bb80; font-size:.8rem; }
+.damage-result .icon { width:26px; height:31px; }
+.history { padding:8px 12px; margin:12px 0 0; }
+.trail-side .history { margin:0; }
+.history summary { color:var(--gold); cursor:pointer; font-size:.87rem; }
+.history ol { margin:6px 0 0; padding:0 0 0 19px; max-height:165px; overflow:auto; }
+.history li { color:#c3cabc; margin-bottom:3px; font-size:.83rem; }
+.result { max-width:770px; margin:21px auto; text-align:center; padding:24px; }
+.result h2 { font-size:clamp(29px,5vw,50px); }
+.result>p:not(.eyebrow) { color:var(--muted); margin-top:7px; }
+.result-seal { width:87px; height:87px; margin:0 auto 12px; border:1px solid var(--warm-line); border-radius:16px; background:#253526; display:grid; place-items:center; }
+.result-seal .icon { width:68px; height:68px; border-radius:7px; }
+.result .inventory-columns { margin:12px 0; }
+.result-actions,.broken-result { justify-content:center; margin-top:14px; }
+.reward-panel { border:1px solid var(--warm-line); margin:15px auto 0; padding:10px; border-radius:6px; }
+.reward-panel p { font-size:.85rem; color:var(--muted); margin-top:3px; }
+.dice { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:10px 0; }
+.die { width:39px; height:39px; padding:0; font-weight:800; font-variant-numeric:tabular-nums; background:#e3d4b3; color:#292719; }
+.die.active,.die:hover { background:#f0bc71; color:#292719; }
+.plain-action { display:block; margin:6px auto 0; text-decoration:underline; background:none; border:0; color:var(--gold); font-size:.82rem; }
+#viewer { padding:12px; max-width:min(900px,calc(100% - 24px)); max-height:calc(100% - 24px); border:1px solid var(--warm-line); background:#162018; border-radius:10px; color:var(--ink); }
+#viewer::backdrop { background:#0a110cdd; }
+.viewer-head { display:flex; justify-content:space-between; align-items:center; gap:13px; margin-bottom:9px; }
+.viewer-art { display:block; margin:auto; max-height:calc(100vh - 105px); object-fit:contain; border-radius:5px; }
+#toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); padding:8px 15px; max-width:calc(100% - 24px); z-index:7; background:#203125; border:1px solid var(--gold-dark); border-radius:7px; color:var(--ink); box-shadow:0 5px 18px #0007; }
+@media (max-width:1000px) {
+  .top-inner { grid-template-columns:1fr auto auto; gap:12px; }
+  .hunt-layout { grid-template-columns:minmax(0,1.03fr) minmax(280px,1fr); }
+  .weapon-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .top-inner { width:calc(100% - 22px); grid-template-columns:1fr auto; gap:0 8px; min-height:80px; padding-top:5px; }
+  .brand .icon { width:32px; height:32px; }
+  nav { grid-row:2; grid-column:1/3; justify-content:start; width:100%; }
+  .nav-tab { min-height:37px; padding:4px 10px; font-size:.79rem; }
+  .nav-tab .icon { width:17px; height:17px; }
+  .settings { grid-row:1; grid-column:2; position:static; }
+  .settings-content { top:calc(100% + 6px); right:11px; }
+  .surface,.surface.in-game,.footer { width:calc(100% - 22px); }
+  .surface,.surface.in-game { margin:16px auto 30px; }
+  .footer { display:block; font-size:.72rem; padding:10px 0 16px; }
+  .footer span { display:block; margin-top:3px; }
+  .hero { min-height:305px; align-items:center; }
+  .hero-content { padding:15px 15px 65px; }
+  .hero h1 { font-size:clamp(35px,8vw,57px); }
+  .hero-sub { max-width:285px; font-size:.88rem; }
+  .hero-actions .btn { padding:8px 14px; }
+  .hero-monster { bottom:10px; right:9px; padding:4px 7px; gap:6px; font-size:.78rem; }
+  .species-mark { width:34px; height:34px; }
+  .hero-monster small { margin-top:3px; font-size:.52rem; }
+  .mission-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .mission-card { padding:9px 8px; }
+  .mission-card h3 { font-size:.98rem; }
+  .mission-card .en { min-height:2.2em; font-size:.62rem; }
+  .mission-top { font-size:.67rem; }
+  .mission-stat { flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .mission-stat .icon { width:18px; height:18px; }
+  .mission-actions { margin-top:7px; gap:4px; }
+  .mission-actions .btn { padding:5px 6px; font-size:.73rem; }
+  .session-header { align-items:start; flex-wrap:wrap; gap:7px; }
+  .session-title h1 { font-size:1.65rem; }
+  .session-counters { padding:5px 7px; gap:8px; }
+  .session-counters .amount .icon { width:20px; height:20px; }
+  .session-counters .btn { font-size:.73rem; padding:5px 7px; }
+  .trail-layout { grid-template-columns:1fr; gap:10px; }
+  .trail-preview { display:none; }
+  .story-art { height:105px; }
+  .story-content { padding:12px; }
+  .story-art>.icon { width:49px; height:49px; left:12px; bottom:8px; }
+  .hunt-layout { grid-template-columns:1fr; grid-template-areas:"map" "command" "hands" "quarry"; grid-template-rows:auto; gap:8px; }
+  .jump-hand { display:inline-block; }
+  .map-panel { width:100%; }
+  .hands-grid { gap:8px; }
+  .hunter-panel { padding:6px; }
+  .hunter-stats { gap:3px 5px; }
+  .hunter-stats .amount { font-size:.68rem; }
+  .hunter-stats .icon { width:16px; height:16px; }
+  .hunter-head { flex-wrap:wrap; }
+  .hunter-stats { width:100%; flex:auto; justify-content:start; }
+  .stamina-slot { min-height:23px; }
+  .zoom { width:18px; height:18px; font-size:.67rem; }
+  .lesson { grid-template-columns:1fr; gap:8px; padding:10px; }
+  .lesson-path { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+  .lesson-path .btn { font-size:.76rem; padding:5px; gap:4px; }
+  .lesson-detail { grid-template-columns:minmax(65px,94px) 1fr; gap:9px; padding:5px; }
+  .lesson-visual { padding:6px; }
+  .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .catalog-card { padding:7px; }
+  .catalog-card>.art-button { height:135px; }
+}
+@media (max-width:510px) {
+  .task-head { align-items:start; flex-direction:column; gap:3px; }
+  .roster,.camp-bag,.journal { padding:10px; }
+  .weapon-copy .description { display:none; }
+  .hunter-tabs .btn { padding:7px 8px; }
+  .hands-grid { grid-template-columns:1fr; }
+  .hunter-panel.active-hunter { order:-1; }
+  .hunter-stats { width:auto; flex:1; justify-content:end; }
+  .part-list { gap:4px; }
+  .hit-no-mobile .btn { min-height:38px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#surface">跳到当前操作</a>
+  <div id="app"></div>
+  <dialog id="viewer" aria-label="查看卡牌"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script>globalThis.HuntArt = {"behavior-002032":"art/behavior-002032-e118e2bc9cb4.webp","behavior-2e157b":"art/behavior-2e157b-e6f6fd9587ef.webp","behavior-3a3cd9":"art/behavior-3a3cd9-9af1776f92d8.webp","behavior-71184a":"art/behavior-71184a-393af27f463e.webp","behavior-896021":"art/behavior-896021-d3d0dddcf79a.webp","behavior-b27eb3":"art/behavior-b27eb3-7310ec51d9f4.webp","behavior-bc1817":"art/behavior-bc1817-409b91f69ebf.webp","behavior-cc120b":"art/behavior-cc120b-37dc9556e980.webp","behavior-e2fb82":"art/behavior-e2fb82-dc026af307ca.webp","behavior-ff11bb":"art/behavior-ff11bb-62d0a8a2717b.webp","bow-0f5ce4":"art/bow-0f5ce4-fb6ba08ecb7f.webp","bow-548f57":"art/bow-548f57-5741dfb123b0.webp","bow-5d3d10":"art/bow-5d3d10-2608b550e635.webp","bow-999591":"art/bow-999591-333cd04d1afd.webp","bow-9a373c":"art/bow-9a373c-a6f83fade12e.webp","bow-b25ffe":"art/bow-b25ffe-3c827b859ae5.webp","bow-e86789":"art/bow-e86789-b72035e1fd78.webp","dual-02959b":"art/dual-02959b-0a0279bbdd15.webp","dual-0fe804":"art/dual-0fe804-4e5e0d5bcd66.webp","dual-1dfbb3":"art/dual-1dfbb3-ca3c0c349b5e.webp","dual-25519f":"art/dual-25519f-855f7de9ea49.webp","dual-5833b1":"art/dual-5833b1-87ea807460fa.webp","dual-71b7cb":"art/dual-71b7cb-7a2ac50a0fb6.webp","dual-de9fbb":"art/dual-de9fbb-ec9c515e20ab.webp","dual-f3f934":"art/dual-f3f934-11e1b6ea0776.webp","dual-f6eac9":"art/dual-f6eac9-1055e746c00a.webp","great-0bc21a":"art/great-0bc21a-ff9e99c2a7ed.webp","great-245ceb":"art/great-245ceb-d95e1942f5fb.webp","great-3c06f0":"art/great-3c06f0-24bbb51377d8.webp","great-48d888":"art/great-48d888-c9be238a14d1.webp","great-7aed55":"art/great-7aed55-3feefe0a28b2.webp","great-a04735":"art/great-a04735-ad2df2849f13.webp","great-c5ae09":"art/great-c5ae09-98e12ebdb56c.webp","great-f5eabe":"art/great-f5eabe-3e27d2b23dd6.webp","mat-ancient":"art/mat-ancient-4f2dc8eac005.webp","mat-carbalite":"art/mat-carbalite-e3d3cbe14c55.webp","mat-crystal":"art/mat-crystal-59c2a8bfbe6e.webp","mat-dragonite":"art/mat-dragonite-4bbff27d7a99.webp","mat-firestone":"art/mat-firestone-588f05e07d53.webp","mat-fucium":"art/mat-fucium-4852c8d187c4.webp","mat-hard":"art/mat-hard-44b6c871192c.webp","mat-keen":"art/mat-keen-dd7c699e8025.webp","mat-large":"art/mat-large-f4652618fb02.webp","mat-malachite":"art/mat-malachite-62f677f2d722.webp","mat-medium":"art/mat-medium-f4652618fb02.webp","mat-piercing":"art/mat-piercing-6b0aaa0916dc.webp","mat-quality":"art/mat-quality-6e6b0ed07f5a.webp","mat-sharp":"art/mat-sharp-0b8b117a1214.webp","palico-flash":"art/palico-flash-f454b931fa2e.webp","palico-shield":"art/palico-shield-4bb4fcb64338.webp","palico-vigor":"art/palico-vigor-6a9bf7772021.webp","shield-17c7ca":"art/shield-17c7ca-66c9a8265162.webp","shield-3e0356":"art/shield-3e0356-c2066393798e.webp","shield-4c7dbd":"art/shield-4c7dbd-39969c0c8b3d.webp","shield-509fc8":"art/shield-509fc8-4c353791136c.webp","shield-626b30":"art/shield-626b30-0437c7000ea9.webp","shield-875a6a":"art/shield-875a6a-f265208a2b3f.webp","shield-b3fc18":"art/shield-b3fc18-9525bdae3d2b.webp","shield-d7e374":"art/shield-d7e374-470c58384401.webp","shield-f27094":"art/shield-f27094-8776e3bcd48f.webp","shield-f779b8":"art/shield-f779b8-70942f02ebbc.webp","jagras-f64e79":"art/jagras-f64e79-306dfca2c932.webp","jagras-e21086":"art/jagras-e21086-4d04798691fb.webp","jagras-d4d95c":"art/jagras-d4d95c-5e2ef0765bc3.webp","jagras-1f555a":"art/jagras-1f555a-5924e82436a2.webp","jagras-8bffb8":"art/jagras-8bffb8-8fa5b30558b2.webp","jagras-d50cfb":"art/jagras-d50cfb-730e92846239.webp","gear-b11dcf":"art/gear-b11dcf-bc3d401e3431.webp","gear-e79910":"art/gear-e79910-9eafa786be88.webp","gear-ab906e":"art/gear-ab906e-9f47b89599ec.webp","gear-a082f3":"art/gear-a082f3-ce0b4ac4a76c.webp","gear-d2133f":"art/gear-d2133f-b728c673d935.webp","gear-b71ee5":"art/gear-b71ee5-98fd55bf20c5.webp","gear-ddff26":"art/gear-ddff26-1e7e1d7d906b.webp","gear-6bd18a":"art/gear-6bd18a-62a695d32fe6.webp","gear-f18cf5":"art/gear-f18cf5-86d918e4ff65.webp","gear-03fffc":"art/gear-03fffc-52f7f58a24de.webp","gear-a4dec5":"art/gear-a4dec5-bc54b8488c2b.webp","gear-e48bdb":"art/gear-e48bdb-6b0127543801.webp","time-59327a":"art/time-59327a-ec2d3be57804.webp","time-654663":"art/time-654663-4b4e09932515.webp","time-b522ff":"art/time-b522ff-aa3166562463.webp","time-4996ca":"art/time-4996ca-7c2665b09cd9.webp","time-5c44ea":"art/time-5c44ea-f8f55c095bcc.webp","time-acc8c9":"art/time-acc8c9-fa36bfb3ba81.webp","time-40beb5":"art/time-40beb5-5705cc786ecc.webp","time-a87139":"art/time-a87139-2f49999749b5.webp","time-b8a9a1":"art/time-b8a9a1-80e3b18b92ae.webp","red-816b91":"art/red-816b91-c09f083e96e1.webp","red-6538e1":"art/red-6538e1-a8277529c66c.webp","red-443bce":"art/red-443bce-d41fd277a4e4.webp","red-fa87a1":"art/red-fa87a1-72e6f57097db.webp","red-715685":"art/red-715685-169db294dbbe.webp","tile-04c174":"art/tile-04c174-44c5de8e86f6.webp","tile-c3e77d":"art/tile-c3e77d-6e0fd53c23de.webp","board-abddab":"art/board-abddab-4de8d643fa58.webp","board-04a64e":"art/board-04a64e-8b04fe9e4e1f.webp","tile-cef6df":"art/tile-cef6df-2c179c9b3416.webp","tile-20f917":"art/tile-20f917-b0d66acdf577.webp","tile-7d3007":"art/tile-7d3007-f0dd69438449.webp","tile-a8e414":"art/tile-a8e414-c34125f76f53.webp","tile-0c9ca3":"art/tile-0c9ca3-f4652618fb02.webp","icon-pond":"art/icon-pond-b4d8e07f333a.webp","icon-rock":"art/icon-rock-e4c6616ca898.webp","icon-track":"art/icon-track-833fba138525.webp","card-back":"art/card-back-da943065a84f.webp","jagras-armor-helm":"art/jagras-armor-helm-787b51bedc0d.webp","jagras-armor-mail":"art/jagras-armor-mail-13427e9aa23f.webp","jagras-armor-greaves":"art/jagras-armor-greaves-25fdb5f5c59b.webp","jagras-reward":"art/jagras-reward-9c6568451606.webp","gear-fd1991":"art/gear-fd1991-92c1916db28a.webp","gear-49db6c":"art/gear-49db6c-386736dc5fa4.webp","gear-09746a":"art/gear-09746a-ab1b12450141.webp","gear-2fd101":"art/gear-2fd101-84a1ba704b93.webp","gear-c265b4":"art/gear-c265b4-71f414ee05e3.webp","gear-de65af":"art/gear-de65af-ae0869fa8bf7.webp","gear-cff011":"art/gear-cff011-5c48a8e8c9cd.webp","gear-4a0022":"art/gear-4a0022-f567b6c43d11.webp","gear-26a192":"art/gear-26a192-0c7801a791df.webp","gear-743418":"art/gear-743418-5186038d7cf1.webp","gear-329da7":"art/gear-329da7-eac5c0d31b85.webp","gear-d02a86":"art/gear-d02a86-57905a09ecab.webp","classic-para":"art/classic-para-3d876009c700.webp","classic-sleep":"art/classic-sleep-ff21db1ddf56.webp","classic-poison":"art/classic-poison-e761ba087a3c.webp","classic-nitro":"art/classic-nitro-cf1c5008a2a4.webp","classic-roar":"art/classic-roar-13b2620546ad.webp","classic-boulder":"art/classic-boulder-61f2a9d0469f.webp","classic-vespoid":"art/classic-vespoid-062c3b44a773.webp","damage-1":"art/damage-1-0dfc3d286555.webp","damage-2":"art/damage-2-53c370e9d299.webp","damage-3":"art/damage-3-51ad79bea408.webp","damage-4":"art/damage-4-ebf3723193d5.webp","damage-5":"art/damage-5-47cac8febb3c.webp","threat-1":"art/threat-1-ac11fb50c851.webp","threat-2":"art/threat-2-7c106b3068f2.webp","threat-3":"art/threat-3-33ea03f5cf22.webp","threat-4":"art/threat-4-0402edeba626.webp","threat-5":"art/threat-5-b6656c4d357b.webp","threat-6":"art/threat-6-b344c19d53b5.webp","threat-7":"art/threat-7-e7e1477ddf68.webp","threat-8":"art/threat-8-912c30743841.webp","track--2":"art/track--2-58317af7bb5c.webp","track--1":"art/track--1-a3fc46c6b003.webp","track-0":"art/track-0-ab548fd0c4c8.webp","track-1":"art/track-1-b1dbe859c2b2.webp","track-2":"art/track-2-e42f421cbb99.webp","jagras-mark":"art/jagras-mark-eae630a7676b.webp","icon-hp":"art/icon-hp-257beaadf5c3.webp","icon-start":"art/icon-start-6284d9972100.webp","icon-time":"art/icon-time-545f987336cd.webp","icon-time-red":"art/icon-time-red-ac381595d968.webp","icon-draw":"art/icon-draw-061a9e08d313.webp","icon-armor":"art/icon-armor-0a947fcd27c8.webp","icon-break":"art/icon-break-1121a23a4503.webp","icon-agility":"art/icon-agility-8974b883a34d.webp","icon-range":"art/icon-range-16bb407dc779.webp","icon-combo":"art/icon-combo-e89d40fc566c.webp","icon-head":"art/icon-head-a0b4cd9d87c3.webp","icon-belly":"art/icon-belly-e9d00d9339a2.webp","icon-claw":"art/icon-claw-b96184b74f23.webp","icon-water":"art/icon-water-68b60771982a.webp","icon-blast":"art/icon-blast-5cc37701e33d.webp","icon-poison":"art/icon-poison-b6e1d011bd19.webp","icon-stun":"art/icon-stun-2ea74dcebc0e.webp","icon-sleep":"art/icon-sleep-3862a63b9fb8.webp","icon-paralysis":"art/icon-paralysis-4a515e20fe0f.webp","icon-sharpen":"art/icon-sharpen-263bb2ecaf81.webp","icon-cards":"art/icon-cards-6c3fec2f4f0a.webp","icon-faint":"art/icon-faint-921c31c4a60e.webp","guild-mark":"art/guild-mark-009876571473.webp","icon-great":"art/icon-great-89c4468e8522.webp","icon-shield":"art/icon-shield-c04eb0aaeb83.webp","icon-dual":"art/icon-dual-9a033bb91b2d.webp","icon-bow":"art/icon-bow-31a5c38dbb50.webp","map":"art/map-e34fb10c99b9.webp","hero":"art/hero-e4bde364598b.webp"};
+globalThis.HuntContent = (() => {
+  const attack = (asset, zh, en, copies, agility, draw = 0, range = 0, extra = {}) => ({
+    asset, zh, en, copies, agility, draw, range, stamina: 'normal', ...extra,
+  });
+  const weapons = {
+    great: {
+      zh: '大剑', en: 'Great Sword', weapon: '巨剑', weaponEn: 'Buster Sword',
+      asset: 'gear-b11dcf', mat: 'gear-f18cf5', forge: 'gear-b71ee5',
+      armor: ['gear-fd1991', 'gear-49db6c', 'gear-09746a'],
+      damage: [7, 4, 1], description: '善用蓄力和连击，第五格可以打出重击。',
+      cards: {
+        charge: attack('great-245ceb', '蓄力', 'Charge Up', 2, 2, 0, 0, { free: true, effect: 'charge', text: '本回合下一张造成伤害的攻击牌增加 1 枚破坏标记。该牌占耐力格，但不计入本回合出牌上限。' }),
+        tackle: attack('great-48d888', '肩撞', 'Tackle', 3, 1, 1, 1, { before: 1, status: 'stun' }),
+        jump: attack('great-0bc21a', '跳跃斩', 'Jumping Slash', 2, 1, 2, 1, { break: 1, combo: 2, stamina: 'end', effect: 'jump', text: '若打在第 5 格，结算后弃置。' }),
+        block: attack('great-c5ae09', '大剑防御', 'Greatsword Block', 2, 1, 0, 0, { stamina: 'none', reaction: true, text: '受到怪物攻击时可从手中弃置。此次怪物回合内获得 +3 护甲。' }),
+        overhead: attack('great-f5eabe', '纵斩', 'Overhead Slam', 4, 1, 1, 1, { effect: 'overhead', text: '本回合之前每打出一张纵斩，多抽 1 张伤害牌。' }),
+        wide: attack('great-7aed55', '横扫斩', 'Wide Slash', 2, 1, 1, 1, { discardSelf: true, text: '结算后可从耐力板弃置此牌。' }),
+        rising: attack('great-3c06f0', '捞斩', 'Rising Slash', 3, 1, 2, 1, { break: 1 }),
+        truecharge: attack('great-a04735', '真蓄力斩', 'True Charged Slash', 2, 1, 2, 1, { combo: 2, stamina: 'end', effect: 'truecharge', text: '打在第 5 格时，多抽 2 张伤害牌。' }),
+      },
+    },
+    shield: {
+      zh: '片手剑', en: 'Sword & Shield', weapon: '猎人匕首', weaponEn: "Hunter's Knife",
+      asset: 'gear-e79910', mat: 'gear-03fffc', forge: 'gear-d2133f',
+      armor: ['gear-2fd101', 'gear-c265b4', 'gear-de65af'],
+      damage: [8, 4], description: '进退灵活，能用护盾撑过危险回合。',
+      cards: {
+        advancing: attack('shield-b3fc18', '突进斩', 'Advancing Slash', 2, 1, 1, 1, { before: 2, break: 1, effect: 'advancing', text: '本回合已经打过后撤步时，多抽 1 张伤害牌。' }),
+        slinger: attack('shield-17c7ca', '投射器射击', 'Slinger Shot', 4, 1, 1, 2),
+        combo: attack('shield-3e0356', '剑盾连击', 'Sword & Shield Combo', 2, 1, 3, 1, { combo: 2, break: 1, stamina: 'end' }),
+        chop: attack('shield-875a6a', '斩下', 'Chop', 2, 2, 1, 1),
+        bash: attack('shield-626b30', '盾击', 'Shield Bash', 2, 1, 1, 1, { status: 'stun', discardSelf: true, text: '结算后可从耐力板弃置此牌。' }),
+        lateral: attack('shield-4c7dbd', '水平斩', 'Lateral Slash', 2, 1, 2, 1),
+        backstep: attack('shield-f779b8', '后撤步', 'Backstep', 2, 1, 0, 0, { before: 1, direction: 'away' }),
+        round: attack('shield-d7e374', '回旋斩', 'Round Slash', 1, 1, 3, 1, { after: 1 }),
+        rising: attack('shield-f27094', '上斩', 'Rising Slash', 1, 1, 2, 1, { combo: 1, break: 1, stamina: 'end' }),
+        guard: attack('shield-509fc8', '举盾', 'Guard Up', 2, 1, 0, 0, { armor: 3, effect: 'guard', text: '正面朝上时 +3 护甲并使元素抗性翻倍。下次自己的回合开始时弃置。' }),
+      },
+    },
+    dual: {
+      zh: '双刀', en: 'Dual Blades', weapon: '双刀', weaponEn: 'Matched Slicers',
+      asset: 'gear-ab906e', mat: 'gear-e48bdb', forge: 'gear-ddff26',
+      armor: ['gear-cff011', 'gear-4a0022', 'gear-26a192'],
+      damage: [10, 2], description: '用鬼人化接连出刀，也能靠佯攻腾出耐力格。',
+      cards: {
+        dance: attack('dual-5833b1', '乱舞', 'Blade Dance', 4, 1, 2, 1, { before: 1, break: 1, effect: 'dance', text: '可先移动 1 格。若移动，少抽 1 张伤害牌。' }),
+        round: attack('dual-f6eac9', '回旋斩', 'Round Slash', 2, 2, 1, 1, { after: 1 }),
+        feint: attack('dual-71b7cb', '佯攻', 'Feint', 3, 2, 0, 0, { stamina: 'none', effect: 'feint', text: '弃掉此牌，并从耐力板选择至多两张牌弃置。' }),
+        spin: attack('dual-f3f934', '快速旋斩', 'Rapid Spin', 2, 2, 1, 1),
+        lunging: attack('dual-0fe804', '突刺', 'Lunging Stab', 2, 1, 2, 1, { before: 1, effect: 'lunging', text: '是本回合第一张打出的攻击牌时，多抽 1 张伤害牌。' }),
+        demon: attack('dual-1dfbb3', '鬼人化', 'Demon Mode', 2, 2, 0, 0, { effect: 'demon', text: '打在第 1 格时，本回合随后每张造成伤害的攻击牌多抽 2 张伤害牌。' }),
+        double: attack('dual-25519f', '二连斩', 'Double Slash', 2, 2, 2, 1),
+        fangs: attack('dual-02959b', '刃牙', 'Bladed Fangs', 2, 1, 2, 1, { break: 1 }),
+        sixfold: attack('dual-de9fbb', '六连斩', 'Six Fold Slash', 1, 2, 2, 1),
+      },
+    },
+    bow: {
+      zh: '弓', en: 'Bow', weapon: '铁弓', weaponEn: 'Iron Bow',
+      asset: 'gear-a082f3', mat: 'gear-a4dec5', forge: 'gear-6bd18a',
+      armor: ['gear-743418', 'gear-329da7', 'gear-d02a86'],
+      damage: [8, 4], description: '射程更远，蓄力垫步和强击瓶能增强下一次攻击。',
+      cards: {
+        shot: attack('bow-548f57', '射击', 'Shot', 6, 1, 1, 2),
+        arc: attack('bow-9a373c', '曲射', 'Arc Shot', 2, 1, 1, 2, { ignoreArmor: true, text: '忽略怪物护甲。' }),
+        coating: attack('bow-999591', '强击瓶', 'Power Coating', 4, 1, 0, 0, { effect: 'coating', text: '本回合下一张造成伤害的攻击牌多抽 1 张伤害牌，并多放 1 枚破坏标记。' }),
+        feint: attack('bow-0f5ce4', '佯攻', 'Feint', 2, 2, 0, 0, { stamina: 'none', effect: 'feint', text: '弃掉此牌，并从耐力板选择至多两张牌弃置。' }),
+        piercer: attack('bow-b25ffe', '龙之一矢', 'Dragon Piercer', 1, 0, 3, 3, { before: 1, direction: 'away', break: 1, combo: 2, stamina: 'end' }),
+        sidestep: attack('bow-5d3d10', '蓄力垫步', 'Charge Sidestep', 2, 2, 0, 0, { before: 1, effect: 'sidestep', text: '本回合下一张造成伤害的攻击牌多抽 1 张伤害牌。' }),
+        charged: attack('bow-e86789', '蓄力射击', 'Charged Shot', 3, 1, 2, 3, { effect: 'charged', text: '距离为 1 格时，多抽 1 张伤害牌。' }),
+      },
+    },
+  };
+
+  const behavior = (asset, zh, en, target, before, range, damage, dodge, arcs, turns, limit, extra = {}) => ({
+    asset, zh, en, target, before, range, damage, dodge, arcs, turns, limit, ...extra,
+  });
+  const behaviors = {
+    headbutt: behavior('behavior-002032', '头槌', 'Headbutt', 'near', ['toward', 3], 1, 6, 3, ['front'], 1, 2, { status: 'stun', part: 'head' }),
+    claw: behavior('behavior-2e157b', '前爪猛砸', 'Front Claw Smash', 'far', ['toward', 3], 1, 7, 3, ['front','left','right'], 2, 2, { part: 'claw' }),
+    bite: behavior('behavior-3a3cd9', '重咬', 'Heavy Bite', 'near', ['toward', 2], 1, 6, 2, ['front'], 1, 3, { part: 'head' }),
+    headslam: behavior('behavior-71184a', '砸头', 'Head Slam', 'near', ['toward', 2], 1, 7, 2, ['front'], 1, 2, { part: 'head' }),
+    rollleft: behavior('behavior-896021', '向左侧滚', 'Belly Roll Left', 'near', ['left', 1], 2, 7, 3, ['front','left','rear'], 2, 2, { status: 'stun', part: 'belly' }),
+    sweep: behavior('behavior-b27eb3', '前扫', 'Forward Swing', 'far', ['toward', 3], 1, 6, 2, ['front'], 1, 2, { part: 'claw' }),
+    charge: behavior('behavior-bc1817', '挺腹冲撞', 'Belly Charge', 'far', ['toward', 3], 1, 7, 3, ['front'], 2, 2, { part: 'belly' }),
+    rollright: behavior('behavior-cc120b', '向右侧滚', 'Belly Roll Right', 'near', ['right', 1], 2, 7, 3, ['front','right','rear'], 2, 2, { status: 'stun', part: 'belly' }),
+    spitup: behavior('behavior-e2fb82', '吐水', 'Spit Up', 'far', null, 4, 5, 4, null, 2, 3, { element: 'water', after: ['away', 2], part: 'head' }),
+    slam: behavior('behavior-ff11bb', '腹部砸击', 'Belly Slam', 'near', null, 1, 7, 3, ['front','left','right'], 1, 2, { after: ['away', 2], part: 'belly' }),
+    forward: behavior('jagras-1f555a', '前翻滚', 'Forward Roll', 'near', null, 1, 8, 3, ['front','left','right'], 3, 2, { status: 'stun', after: ['toward', 1], part: 'belly', track: true }),
+    spit: behavior('jagras-8bffb8', '凶豺喷吐', 'Jagras Spit', 'far', ['toward', 2], 2, 7, 2, null, 1, 2, { element: 'water', part: 'head', track: true }),
+    retreat: behavior('jagras-d50cfb', '退却摆动', 'Retreat Swing', 'near', null, 1, 6, 2, ['left','right'], 2, 3, { after: ['away', 2], part: 'claw', track: true }),
+  };
+  const missions = {
+    1: { zh: '指定任务', en: 'Assigned Quest', time: 35, low: 2, high: 5, hp: 50, asset: 'jagras-f64e79', ponds: [], rocks: [], armor: [0, 0, 1], breaks: [4, 3, 3] },
+    2: { zh: '调查任务', en: 'Investigation', time: 30, low: 3, high: 6, hp: 60, asset: 'jagras-e21086', ponds: [7, 13], rocks: [], armor: [0, 1, 1], breaks: [4, 5, 4] },
+    3: { zh: '历战调查任务', en: 'Tempered Investigation', time: 30, low: 4, high: 7, hp: 65, asset: 'jagras-d4d95c', ponds: [7, 9, 10, 13, 27, 28], rocks: [17, 18], armor: [1, 1, 2], breaks: [5, 5, 5] },
+  };
+  const parts = {
+    head: { zh: '头部', en: 'Head', arc: ['front'], asset: 'icon-head', effect: '喷吐改为物理伤害。' },
+    claw: { zh: '前爪', en: 'Forelegs', arc: ['left','right'], asset: 'icon-claw', effect: '在调查及历战中减短前爪关联的行为移动。' },
+    belly: { zh: '腹部', en: 'Belly', arc: ['rear'], asset: 'icon-belly', effect: '指定及调查时造成 5 点伤害。历战时取消暴食回复。' },
+  };
+  const time = (asset, zh, en, count, text, extra = {}) => ({ asset, zh, en, count, text, ...extra });
+  const timeCards = {
+    keep: time('time-59327a','继续狩猎','Keep Hunting',5,'按时间卡的通用步骤结束回合。'),
+    tactical: time('time-654663','战术移动','Tactical Shift',5,'最多两位猎人各可免费移动 1 格。'),
+    threat: time('time-b522ff','威胁转移','Threat Shift',8,'交换两名猎人的威胁值，各自的行动状态仍照常保留。'),
+    brief: time('time-4996ca','短暂休息','Brief Respite',4,'可从耐力板任意一格额外弃置一张牌。'),
+    litchi: time('time-5c44ea','耐力雷虫','Wiggly Litchi',1,'可额外清空自己的耐力板。'),
+    misread: time('time-acc8c9','误导','Misread',2,'怪物下回合翻行为牌前，先弃掉牌堆顶一张。'),
+    vespoid: time('classic-vespoid','蜂群攻击','Vespoid Attack',2,'当前猎人受到麻痹。', { effect: 'paralysis' }),
+    roar: time('classic-roar','咆哮','Roar',2,'投骰，弃掉与点数相同数量的时间牌。'),
+    sleeps: time('time-40beb5','怪物休息','Monster Sleeps',2,'怪物回复 5 点生命。每个未破坏部位移去一枚破坏标记。'),
+    rampage: time('time-a87139','横冲直撞','Rampage',2,'怪物下次行为的可行动猎人数量为 0。'),
+    boulder: time('classic-boulder','悬空巨石','Suspended Boulder',2,'投骰。1–3 时怪物受到 5 点伤害，4–6 时怪物受到 2 点伤害。'),
+    nitro: time('classic-nitro','硝化蟾蜍','Nitrotoad',2,'投骰。1–3 时给怪物部位放一枚破坏标记，4–6 时猎人受到爆破。', { effect: 'nitro' }),
+    poison: time('classic-poison','剧毒蟾蜍','Poisoncup',2,'投骰。1–3 时在怪物板上放毒标记，4–6 时猎人中毒。', { effect: 'poison' }),
+    sleeptoad: time('classic-sleep','睡眠蟾蜍','Sleeptoad',2,'投骰。1–3 时在怪物板上放睡眠标记，4–6 时猎人睡眠。', { effect: 'sleep' }),
+    paratoad: time('classic-para','麻痹蟾蜍','Paratoad',2,'投骰。1–3 时在怪物板上放麻痹标记，4–6 时猎人麻痹。', { effect: 'paralysis' }),
+    escape: time('time-b8a9a1','怪物逃跑','Monster Retreats',2,'弃掉 4 张时间卡。每位猎人可磨利，也各可选择使用一瓶共享药水。'),
+    rush: time('red-816b91','匆忙前进','Rushed Advance',0,'每位猎人可以免费移动最多两格。'),
+    slayer: time('red-6538e1','豺龙杀手','Jagras Slayer',0,'本次任务成功时，每位猎人额外投一次报酬骰。'),
+    unavenged: time('red-443bce','未能雪耻','Unavenged',0,'每位猎人受到 2 点伤害。'),
+    favor: time('red-fa87a1','研究员的青睐',"Researcher's Favour",0,'下位猎人本回合打出的每张伤害攻击牌多放一枚破坏标记。'),
+    guardian: time('red-715685','古代守护者','Ancient Guardian',0,'怪物下次行为的移动值减少 2，最低为 0。'),
+  };
+  const material = (zh, en, asset = 'icon-ore') => ({ zh, en, asset });
+  const materials = {
+    scale: material('大凶豺龙的鳞','Great Jagras Scale','tile-cef6df'),
+    hide: material('大凶豺龙皮','Great Jagras Hide','tile-20f917'),
+    claw: material('大凶豺龙的爪','Great Jagras Claw','tile-7d3007'),
+    mane: material('大凶豺龙的鬃毛','Great Jagras Mane','tile-a8e414'),
+    small: material('龙骨【小】','Monster Bone Small','tile-0c9ca3'),
+    medium: material('龙骨【中】','Monster Bone Medium','mat-medium'),
+    large: material('龙骨【大】','Monster Bone Large','mat-large'),
+    quality: material('良质硬骨','Quality Bone','mat-quality'),
+    hard: material('坚硬岩骨','Monster Hardbone','mat-hard'),
+    keen: material('尖龙骨','Monster Keenbone','mat-keen'),
+    ancient: material('太古大骨','Ancient Bone','mat-ancient'),
+    carbalite: material('灵鹤石','Carbalite Ore','mat-carbalite'),
+    malachite: material('燕雀石','Malachite Ore','mat-malachite'),
+    dragonite: material('辉龙石','Dragonite Ore','mat-dragonite'),
+    fucium: material('白鸠石','Fucium Ore','mat-fucium'),
+    firestone: material('狱炎石','Firecell Stone','mat-firestone'),
+    crystal: material('深海结晶','Coral Crystal','mat-crystal'),
+    sharp: material('锐爪','Sharp Claw','mat-sharp'),
+    piercing: material('尖爪','Piercing Claw','mat-piercing'),
+  };
+  const rewards = [null,'small','claw','hide','scale','mane','claw','sharp','piercing','small','hide','scale','mane'];
+  const armor = {
+    helm: { zh:'大凶豺龙头盔', en:'Jagras Helm', asset:'jagras-armor-helm',
+      cost:{hide:1,mane:1,claw:1,ancient:1}, text:'每次任务一次，可在同一回合使用准备和战斗行动。' },
+    mail: { zh:'大凶豺龙铠甲', en:'Jagras Mail', asset:'jagras-armor-mail',
+      cost:{claw:1,hide:1,scale:1,small:1}, text:'每次任务可使用两次随从猫技能。' },
+    greaves: { zh:'大凶豺龙护腿', en:'Jagras Greaves', asset:'jagras-armor-greaves',
+      cost:{scale:1,hide:1,mane:1}, text:'提供 1 点物理护甲与 1 点水抗性。' },
+  };
+
+  const action = (text, to, effects = {}, requires) => ({ text, to, effects, requires });
+  const node = (title, text, options, enter = {}) => ({ title, text, options, enter });
+  const trail = {
+    1: node('南岸的脚印','离开西南营地，海岸的声响渐渐被树冠隔开。导虫在泥土里发现一个巨大的脚印。',[
+      action('沿着导虫指引前进',21,{ time:1, tracks:1 }),
+    ],{ potion:1 }),
+    2: node('被撕碎的残骸','过去一周，大凶豺龙留下了成堆的猎物残骸。你在其中找到了一枚爪。',[
+      action('马上追踪',27,{ tracks:1 }),
+      action('在残骸周围挖掘',25,{ time:1, loot:{ medium:1 } }),
+      action('直奔上次目击点',30,{ time:5 }),
+    ],{ potion:2, loot:{ claw:1 } }),
+    3: node('管理员的劝告','管理员在足迹旁等着，提醒你这头大凶豺龙格外凶猛，并指给你一条土路。',[
+      action('放慢速度，确认痕迹',26,{ pick:1 }),
+      action('顺着最密集的脚印继续',16,{ tracks:2 }),
+      action('直奔上次目击点',30,{ time:5 }),
+    ],{ potion:1 }),
+    4: node('落在身后的海浪','海浪把一层薄沫推上沙地。树林另一侧能隐约看见营地。',[
+      action('沿着海滩走',22,{ time:1, tracks:1 }),
+      action('回到森林里的营地',9,{ time:1 }),
+      action('直奔上次目击点',30,{ time:5 }),
+    ],{ potion:2 }),
+    5: node('河流的轰鸣','河流涌入密林，水声盖过了四周的动静。猎物的踪迹藏在浓密的树叶间。',[
+      action('跟上能看见的脚印',13,{ time:1, tracks:2 }),
+      action('细查河岸',24,{ time:2, loot:{ piercing:1, large:1 } }),
+      action('顺流而下',14,{ time:1 }),
+      action('直奔上次目击点',30,{ time:5 }),
+    ],{ potion:1 }),
+    6: node('新鲜的痕迹','你快失去方向时，在空地外发现了猎物刚留下的痕迹。',[
+      action('迎着空地向前',18,{ time:1, tracks:3 }),
+      action('循着身后的响动转身',30),
+    ]),
+    7: node('幽暗的洞穴','细小的骨头在脚下碎裂，尘土下面露出矿石。洞穴深处传来低沉的回声。',[
+      action('搜索洞穴',11,{ time:1, rollLoot:[{at:2,key:'dragonite'},{at:4,key:'fucium'},{at:6,key:'ancient'}] }),
+      action('赶紧离开洞穴',30),
+    ]),
+    8: node('似曾相识的小路','绕了一圈，你又看见熟悉的洞口。岩石上闪着矿光，洞外则有半埋的足印。',[
+      action('开采矿石，再进洞',7,{ spendTrack:1, rollLoot:[{at:2,key:'dragonite'},{at:4,key:'fucium'},{at:6,key:'firestone'}] },'track'),
+      action('沿着足印继续',6,{ time:1, tracks:1 }),
+    ],{ time:1 }),
+    9: node('艾露猫营地','营边的艾露猫短暂地停下训练，打量刚进来的猎人。',[
+      action('请艾露猫协助',29,{ palico:true }),
+      action('请艾露猫指路',19,{ pick:4 }),
+    ],{ time:2 }),
+    10: node('又回到洞口','你辨认出洞口熟悉的轮廓。岩缝里也许还有前次遗漏的矿石。',[
+      action('检查岩缝并投骰',18,{ cave:true }),
+    ]),
+    11: node('洞中擦痕','岩壁上有刚擦出的长痕。庞然大物曾从这个狭窄的洞口挤过。',[
+      action('赶在猎物离开前追上去',30,{ time:1, tracks:2 }),
+      action('先确认方位',18,{ time:1, reveal:3 }),
+    ]),
+    12: node('疲惫的猎人','你靠着粗糙的树干喘息，肩膀酸麻，喉咙干得发痛。',[
+      action('继续赶路',6,{ harm:2 }),
+      action('喝一瓶随身药水',6,{ potion:-1 },'potion'),
+    ]),
+    13: node('林中的商贩','背着大包的小个子商人拦住你。他手里有补给，也愿意透露看到的痕迹。',[
+      action('交出三份素材换药水和线索',10,{ barter:true, time:1, potion:1, tracks:1 },'barter'),
+      action('继续前进',10),
+    ]),
+    14: node('树后有人','你听见有人在树丛里催促。声音刚一落下，森林便又安静了。',[
+      action('循声找过去',13),
+      action('深入巢穴',24,{ time:2, loot:{ mane:1 } },'hide'),
+    ],{ loot:{ claw:1 } }),
+    15: node('日落前的决定','影子越拉越长。你可以摸黑追击，也可以在此扎营等天亮。',[
+      action('保持追踪',30,{ red:'rush' }),
+      action('扎营过夜',19,{ time:2, heal:true }),
+    ]),
+    16: node('断带背包','一声咆哮在森林里回荡。路中央有个扯断了背带的旧背包。',[
+      action('检查背包并投骰',27,{ bag:true }),
+      action('绕过背包',29),
+    ]),
+    17: node('从天而降的袭击','另一头大凶豺龙死在这里。看伤口，袭击它的猎手来自天空。',[
+      action('从尸身剥下一块鳞',6,{ time:1, loot:{ scale:1 } }),
+      action('趁踪迹还新鲜，赶紧走',28),
+    ],{ loot:{ hide:1 } }),
+    18: node('泥地上的脚印','你从树林走进阳光，湍急的水流旁是一串刚踩出的脚印。',[
+      action('顺着脚印往下游',28,{ time:1, tracks:1 }),
+      action('停下细看',15,{ time:2, spendTrack:1 },'track'),
+    ]),
+    19: node('露水未干','晨光照出脚印边缘的新泥。猎物就在附近。',[
+      action('向猎物所在的位置靠近',30),
+    ],{ extraTrack:true }),
+    20: node('老去的猎物','巨大的身躯纹丝不动。你抢在食腐动物前碰到这头死去的老兽。',[
+      action('仔细剥取',15,{ time:2, loot:{ scale:1 }, bonusMane:true }),
+      action('返回营地那条路',9),
+    ]),
+    21: node('被啃过的骨头','小径旁有一根啃得干净的骨头，地面被反复刮蹭。每位猎人拾起一根龙骨【中】。',[
+      action('继续跟踪脚印',23,{ tracks:1 }),
+      action('再找找附近的骨头',23,{ time:1, loot:{ quality:1, small:1 } }),
+    ],{ loot:{ medium:1 } }),
+    22: node('日光下的残骸','两只冠突龙躺在太阳下。再耽搁，食腐动物就会找来。',[
+      action('先收集素材',25,{ time:1, loot:{ sharp:1, hard:1 } }),
+      action('留下尸体，继续追踪',20,{ time:1, tracks:1 }),
+    ]),
+    23: node('分岔小径','树枝越压越低，前方很难开路。你拾起散落的矿石，发现它们一路延伸到洞口。',[
+      action('从密林里开路',12,{ time:1 }),
+      action('折返到洞穴入口',7,{ time:2 }),
+    ],{ time:1, loot:{ carbalite:1, malachite:1 } }),
+    24: node('被苔藓盖住的墓碑','你拨开藤蔓，才看清树下的石头是一排无人打理的墓碑。',[
+      action('停下来，发誓替他们复仇',27,{ time:1, red:'slayer' }),
+      action('向墓碑致意，继续前进',26,{ red:'unavenged' }),
+    ],{ time:1 }),
+    25: node('灌木间的尸体','灌木里还有一只死去的草食龙。仔细一看，骨头中夹着猎物的鳞片。',[
+      action('清理骨头和鳞片',27,{ time:2, loot:{ large:1, scale:1 } }),
+      action('离开灌木丛',8),
+    ]),
+    26: node('怪物的墓地','四周都是碎骨。新鲜的尸体喉咙上有牙印，附近的小路可以绕到猎物上方。',[
+      action('留在墓地剥取',29,{ time:2, loot:{ keen:1 } }),
+      action('走捷径追踪',28,{ time:1, tracks:2 }),
+      action('检查毛茸茸的那一堆',17,{},'mane'),
+    ]),
+    27: node('小凶豺龙包围过来','小凶豺龙扑出灌木，把你逼到小径边缘。兽群还在准备下一次扑击。',[
+      action('打退兽群',12,{ time:2, harm:1, loot:{ piercing:1 } }),
+      action('钻进灌木丛脱身',29,{ time:1 }),
+    ]),
+    28: node('调查员的行囊','一声尖叫突然断了。前方只剩一个掉在地上、带着血迹的行囊。',[
+      action('暂时折返，寻找调查员',15,{ spendTrack:1, red:'favor' },'track'),
+      action('搜查行囊后离开',19,{ time:1, loot:{ crystal:1 }, potion:1 }),
+    ]),
+    29: node('古老生物的遗骸','一具庞大的古代遗骸静静横在林间。它曾经经历过怎样的战斗？',[
+      action('取一根古骨再离开',6,{ time:1, loot:{ ancient:1 } }),
+      action('让遗骸保持原状',18,{ time:1, red:'guardian' }),
+    ]),
+    30: node('遭遇大凶豺龙','一声咆哮近在耳边。大凶豺龙从林中探出头，堵住了去路。',[]),
+  };
+
+  const names = {
+    front:'正面', left:'左侧', right:'右侧', rear:'后方', water:'水', stun:'晕厥',
+    poison:'中毒', sleep:'睡眠', paralysis:'麻痹', blast:'爆破',
+    toward:'前进', away:'后退', normal:'占用耐力格', none:'不占用耐力格', end:'打出后结束行动阶段',
+  };
+
+  return { weapons, behaviors, missions, parts, timeCards, trail, materials, rewards, armor, names };
+})();
+
+globalThis.HuntEngine = (() => {
+  const C = globalThis.HuntContent;
+  const starts = [30, 32, 33, 35];
+  const bushes = [19, 22];
+  const vectors = [[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
+  const partKeys = Object.keys(C.parts);
+  const palicoes = {
+    vigor: { zh:'蜜虫吸引香', en:'Vigorwasp Spray', asset:'palico-vigor', text:'选择 2 格内一位猎人，恢复其全部生命。' },
+    flash: { zh:'闪光虫笼', en:'Flashfly Cage', asset:'palico-flash', text:'若怪物在 2 格内，下次行为带有移动符号时跳过其移动和攻击。' },
+    shield: { zh:'守护大盾', en:'Shieldspire', asset:'palico-shield', text:'1 格内放置威胁值 9 的诱饵。诱饵免疫伤害，到下次怪物回合末移除。' },
+  };
+  const thresholds = { stun:2, poison:1, sleep:1, paralysis:1, blast:1 };
+  const statusName = C.names;
+  const isNode = value => Number.isInteger(value) && value >= 0 && value < 36;
+  const x = cell => cell % 6;
+  const y = cell => Math.floor(cell / 6);
+  const cellName = cell => String.fromCharCode(65 + x(cell)) + (y(cell) + 1);
+  const distance = (from, to) => Math.max(Math.abs(x(from) - x(to)), Math.abs(y(from) - y(to)));
+  const neighbors = cell => vectors.flatMap(([dx,dy]) => {
+    const nx = x(cell) + dx, ny = y(cell) + dy;
+    return nx >= 0 && nx < 6 && ny >= 0 && ny < 6 ? [ny * 6 + nx] : [];
+  });
+  const facingTo = (from, to, current) => {
+    if (from === to || to === null) return current;
+    return (Math.round(Math.atan2(x(to)-x(from), y(from)-y(to)) / (Math.PI / 4)) + 8) % 8;
+  };
+  function arcs(from, facing, target) {
+    const [fx,fy] = vectors[facing];
+    const dx = x(target)-x(from), dy = y(target)-y(from);
+    const forward = dx*fx + dy*fy;
+    const lateral = dy*fx - dx*fy;
+    const result = [];
+    if (Math.abs(forward) >= Math.abs(lateral)) result.push(forward >= 0 ? 'front' : 'rear');
+    if (Math.abs(lateral) >= Math.abs(forward)) result.push(lateral >= 0 ? 'right' : 'left');
+    return result;
+  }
+  function random(s) {
+    let value = s.rng | 0;
+    value ^= value << 13;
+    value ^= value >>> 17;
+    value ^= value << 5;
+    s.rng = value >>> 0;
+    return s.rng / 4294967296;
+  }
+  function shuffle(s, items) {
+    const list = [...items];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(random(s)*(i+1));
+      [list[i],list[j]] = [list[j],list[i]];
+    }
+    return list;
+  }
+  const repeat = (key, amount) => Array.from({length:amount}, () => key);
+  const log = (s, text) => { s.log.unshift(text); s.log.length = Math.min(s.log.length, 36); };
+  const weaponOf = hunter => C.weapons[hunter.weapon];
+  const hunterName = hunter => weaponOf(hunter).zh;
+  const cardOf = (hunter, cardId) => weaponOf(hunter).cards[cardId];
+  const missionOf = s => C.missions[s.rank];
+  const behaviorOf = s => C.behaviors[s.enemy.active];
+  const grant = (h, key, count) => { h.loot[key] = (h.loot[key] || 0) + count; };
+  const isArmored = (h,key) => Array.isArray(h.armor) && h.armor.includes(key);
+  const canPalico = h => (h.palicoUses || 0) < (isArmored(h,'mail') ? 2 : 1);
+  const baseArmor = h => ['helm','mail','greaves'].reduce((sum,slot)=>sum+(
+    isArmored(h,slot) || slot === (['great','bow'].includes(h.weapon)?'greaves':'mail') ? 1 : 0
+  ),0);
+  const waterResistance = h => (Array.isArray(h.armor)?h.armor.length:0) *
+    (h.stamina.some(slot=>slot.up&&cardOf(h,slot.id).effect==='guard')?2:1);
+  const hunterArmor = h => Math.max(0,baseArmor(h) + h.blockArmor +
+    h.stamina.reduce((n,slot)=>n+(slot.up ? cardOf(h,slot.id).armor || 0 : 0),0) -
+    (h.status.blast ? 2 : 0));
+  const addTasks = (s, ...tasks) => s.queue.unshift(...tasks);
+  const set = (s, type, params = {}) => { s.pending = { type, ...params }; };
+  const die = s => 1 + Math.floor(random(s)*6);
+
+  function newRun({rank = 1, entry = 1, weapons = ['great','shield'], loadout = [], potions = 0,
+    seed = Date.now(), practice = false, guide = false} = {}) {
+    if (!C.missions[rank] || !C.trail[entry] || !Array.isArray(weapons) || weapons.length !== 2 ||
+        weapons[0] === weapons[1] || weapons.some(key => !C.weapons[key])) throw Error('需要两位不同武器的猎人。');
+    const mission = C.missions[rank];
+    const s = {
+      version:1, phase:'tracking', rank, entry, practice, guide, rng:seed>>>0 || 401,
+      hunters:[], enemy:{ hp:mission.hp, pos:15, facing:4, deck:[], discard:[], active:null,
+        status:{}, marks:{}, parts:Object.fromEntries(partKeys.map((key,i) => [
+          key,{ armor:mission.armor[i], threshold:mission.breaks[i], hits:0, broken:false },
+        ])) },
+      time:[], elapsed:0, timeCard:null, trail:[], tracks:[], trackSupply:[], trackScore:null, traceBehavior:null,
+      potions, faints:0, round:0, log:[], queue:[], pending:null, turn:null,
+      decoy:null, misread:0, rampage:false, flash:false, slow:false, rewardBonus:0, nextBonusBreak:0,
+      finished:null, goalStats:{ attacks:0, dodges:0, sharpens:0 },
+    };
+    s.time = shuffle(s, Object.entries(C.timeCards).flatMap(([key,card]) => repeat(key,card.count))).slice(0,mission.time);
+    s.trackSupply = shuffle(s, [-2,-1,0,0,...repeat(1,13),2,2,2]);
+    const threats = shuffle(s,[5,6,7,8]);
+    s.hunters = weapons.map((weapon,i) => ({
+      weapon, hp:8, pos:null, ready:true, threat:threats[i], hand:[], attackDeck:[], attackDiscard:[],
+      stamina:[], damageDeck:[], damageDiscard:[], status:{}, armor:loadout[i]?.armor || [],
+      loot:{ ...loadout[i]?.loot }, helmUsed:false, palico:null, palicoUses:0, blockArmor:0,
+    }));
+    set(s,'palico-setup',{ hunter:0, offers:shuffle(s,Object.keys(palicoes)).slice(0,2) });
+    return s;
+  }
+  function spendTime(s, amount) {
+    if (amount > s.time.length) {
+      s.elapsed += s.time.length;
+      s.time = [];
+      finishQuest(s,false,'时间牌用尽');
+      return false;
+    }
+    s.time.splice(0,amount);
+    s.elapsed += amount;
+    return true;
+  }
+  function gainLoot(s, items) {
+    for (const [key,count] of Object.entries(items)) {
+      s.hunters.forEach(hunter => grant(hunter,key,count));
+      log(s, `两位猎人各获得 ${C.materials[key].zh} ×${count}。`);
+    }
+  }
+  function spendTrack(s, count) {
+    for (let i = 0; i < count && s.tracks.length; i++) {
+      const index = s.tracks.findIndex(track => !track.revealed);
+      const [saved] = s.tracks.splice(Math.max(0,index),1);
+      s.trackSupply = shuffle(s,[...s.trackSupply,saved.value]);
+    }
+  }
+  function drawTracks(s, amount) {
+    for (let i=0;i<amount && s.trackSupply.length;i++) s.tracks.push({ value:s.trackSupply.shift(), revealed:false });
+  }
+  function canTake(s, rule) {
+    switch (rule) {
+      case 'track': return s.tracks.length > 0;
+      case 'potion': return s.potions > 0;
+      case 'hide': case 'mane': return s.hunters.some(h => h.loot[rule] > 0);
+      case 'barter': return s.hunters.reduce((sum,h) => sum + Object.values(h.loot).reduce((a,b)=>a+b,0),0) >= 3;
+      default: return true;
+    }
+  }
+  function trailEffects(s, effect, next, entered = false) {
+    if (effect.time && !spendTime(s,effect.time)) return;
+    if (effect.potion) s.potions = Math.max(0,Math.min(3,s.potions+effect.potion));
+    if (effect.tracks) drawTracks(s,effect.tracks);
+    if (effect.spendTrack) spendTrack(s,effect.spendTrack);
+    if (effect.extraTrack && s.tracks.length <= 4) drawTracks(s,1);
+    if (effect.reveal) s.tracks.filter(t => !t.revealed).slice(0,effect.reveal).forEach(t => { t.revealed = true; });
+    if (effect.loot) gainLoot(s,effect.loot);
+    if (effect.heal) s.hunters.forEach(h => { h.hp=8; });
+    if (effect.red) {
+      s.time = shuffle(s,[...s.time,effect.red]);
+      log(s,`将「${C.timeCards[effect.red].zh}」洗入时间牌堆。`);
+    }
+    if (effect.harm) {
+      for (const hunter of s.hunters) {
+        hurtHunter(s,hunter,effect.harm,'追踪',false);
+        if (s.finished) return;
+      }
+    }
+    if (effect.rollLoot) {
+      for (const hunter of s.hunters) {
+        const roll = die(s);
+        const key = effect.rollLoot.find(item => roll <= item.at).key;
+        grant(hunter,key,1);
+        log(s,`${hunterName(hunter)}掷出 ${roll}，获得 ${C.materials[key].zh}。`);
+      }
+    }
+    if (effect.bonusMane && s.hunters.some(h => h.loot.mane)) gainLoot(s,{ mane:1 });
+    if (effect.cave) {
+      const roll = die(s);
+      log(s,`洞穴搜索掷出 ${roll}。`);
+      if (roll >= 5) { trailEffects(s,{ time:1, loot:{ carbalite:1, malachite:1 } },7); return; }
+    }
+    if (effect.bag) {
+      const roll = die(s);
+      log(s,`打开背包掷出 ${roll}。`);
+      if (roll >= 5) gainLoot(s,{ carbalite:1, malachite:1 });
+      else if (roll >= 3) s.potions = Math.min(3,s.potions+1);
+    }
+    if (effect.pick) {
+      const offered = s.trackSupply.splice(0,effect.pick);
+      if (offered.length) { set(s,'trail-offer',{ offered, next }); return; }
+    }
+    if (entered) set(s,next === 30 ? 'encounter' : 'trail');
+    else enterTrail(s,next);
+  }
+  function enterTrail(s, entry) {
+    s.entry = entry;
+    s.trail.push(entry);
+    trailEffects(s,C.trail[entry].enter,entry,true);
+  }
+  function enterHunt(s) {
+    s.phase = 'hunting';
+    const mission = missionOf(s);
+    const score = s.tracks.reduce((sum,track) => sum + track.value,0);
+    s.trackScore = score;
+    s.tracks.forEach(t => { t.revealed = true; });
+    s.traceBehavior = score <= mission.low ? 'forward' : score < mission.high ? 'spit' : 'retreat';
+    s.enemy.deck = shuffle(s,[...Object.keys(C.behaviors).filter(key => !C.behaviors[key].track),s.traceBehavior]);
+    for (const h of s.hunters) {
+      const weapon = weaponOf(h);
+      const damage = weapon.damage;
+      h.attackDeck = shuffle(s,Object.entries(weapon.cards).flatMap(([id,card]) => repeat(id,card.copies)));
+      h.damageDeck = shuffle(s,damage.flatMap((count,i) => repeat(i+1,count)));
+      h.hp = h.hp || 8;
+      refill(s,h);
+    }
+    log(s,`导虫点数 ${score}。将「${C.behaviors[s.traceBehavior].zh}」加入行为牌堆。`);
+    set(s,'place',{ hunter:0 });
+  }
+  function refill(s, h) {
+    while (h.hand.length < 5) {
+      if (!h.attackDeck.length) {
+        h.attackDeck = shuffle(s,h.attackDiscard);
+        h.attackDiscard = [];
+      }
+      if (!h.attackDeck.length) break;
+      h.hand.push(h.attackDeck.shift());
+    }
+  }
+  function sharpen(s,h) {
+    h.damageDeck = shuffle(s,[...h.damageDeck,...h.damageDiscard]);
+    h.damageDiscard = [];
+    s.goalStats.sharpens++;
+    log(s,`${hunterName(h)}磨利，伤害牌堆现有 ${h.damageDeck.length} 张。`);
+  }
+  function clearStamina(h) {
+    h.attackDiscard.push(...h.stamina.map(card => card.id));
+    h.stamina = [];
+  }
+  function discardSlot(h, index = h.stamina.length - 1) {
+    if (index < 0 || index >= h.stamina.length) return;
+    h.attackDiscard.push(h.stamina.splice(index,1)[0].id);
+  }
+  function drink(s,h) {
+    if (!s.potions) return;
+    s.potions--;
+    clearStamina(h);
+    h.attackDeck = shuffle(s,[...h.attackDeck,...h.attackDiscard]);
+    h.attackDiscard = [];
+    h.hp = 8;
+    log(s,`${hunterName(h)}使用药水，恢复生命并清空耐力板。`);
+  }
+  function availableTarget(s, target) {
+    if (!s.hunters.some(h => h.pos !== null)) return null;
+    const targets = s.hunters.map(h => h.pos === null ? null : { pos:h.pos, threat:h.threat-(bushes.includes(h.pos)?4:0) });
+    if (s.decoy !== null) targets.push({ pos:s.decoy, threat:9 });
+    const sign = target === 'far' ? -1 : 1;
+    const candidates = targets.map((slot,i) => ({ slot,i })).filter(item => item.slot);
+    candidates.sort((a,b) => (distance(s.enemy.pos,a.slot.pos)-distance(s.enemy.pos,b.slot.pos))*sign || b.slot.threat-a.slot.threat);
+    return candidates[0]?.i ?? null;
+  }
+  const targetPos = s => s.enemy.target === 2 ? s.decoy : s.hunters[s.enemy.target]?.pos ?? null;
+  function pullBehavior(s) {
+    if (!s.enemy.deck.length) {
+      s.enemy.deck = shuffle(s,s.enemy.discard);
+      s.enemy.discard = [];
+    }
+    return s.enemy.deck.shift();
+  }
+  function startMonster(s) {
+    s.turn = null;
+    s.round++;
+    if (s.misread > 0) {
+      s.enemy.discard.push(pullBehavior(s));
+      s.misread--;
+    }
+    s.enemy.active = pullBehavior(s);
+    const next = behaviorOf(s);
+    s.enemy.hadStatus = { ...s.enemy.status };
+    s.enemy.target = availableTarget(s,next.target);
+    log(s,`第 ${s.round} 轮 · 怪物翻出「${next.zh}」。`);
+    set(s,'monster-reveal');
+  }
+  function movementOptions(s, direction) {
+    const pos = s.enemy.pos, target = targetPos(s);
+    if (target === null) return [];
+    if (direction === 'left' || direction === 'right') {
+      const [dx,dy] = vectors[(s.enemy.facing + (direction === 'left' ? 6 : 2)) % 8];
+      const next = neighbors(pos).find(cell => x(cell) === x(pos)+dx && y(cell) === y(pos)+dy);
+      return isNode(next) ? [next] : [];
+    }
+    const dist = distance(pos,target);
+    const options = neighbors(pos).filter(cell => direction === 'toward' ? distance(cell,target)<dist : distance(cell,target)>dist);
+    if (direction === 'toward') return options;
+    const [dx,dy] = vectors[(s.enemy.facing+4)%8];
+    const straight = options.find(cell => x(cell) === x(pos)+dx && y(cell) === y(pos)+dy);
+    return isNode(straight) ? [straight] : options;
+  }
+  function putEnemy(s, pos, motion) {
+    const startFacing = s.enemy.facing;
+    s.enemy.pos = pos;
+    const next = [];
+    s.hunters.forEach((h,index) => { if (h.pos === pos) next.push({ kind:'displace', hunter:index, facing:startFacing }); });
+    if (s.decoy === pos) {
+      const alternatives = neighbors(pos);
+      s.decoy = alternatives.find(c => arcs(pos,startFacing,c).includes('front')) ?? alternatives[0];
+    }
+    next.push({ kind:'face' });
+    if (motion.left > 1) next.push({ kind:'enemy-move', direction:motion.direction, left:motion.left-1 });
+    addTasks(s,...next);
+  }
+  function predictedHit(s, h) {
+    const b = behaviorOf(s);
+    if (!b || h.pos === null || distance(s.enemy.pos,h.pos) > b.range) return false;
+    if (b.arcs === null) return h.pos === targetPos(s);
+    return arcs(s.enemy.pos,s.enemy.facing,h.pos).some(arc => b.arcs.includes(arc));
+  }
+  const enraged = s => s.rank === 3 || s.rank === 2 && Object.values(s.enemy.parts).some(part=>part.broken);
+  function movementLength(s, move, behavior) {
+    if (s.enemy.hadStatus.paralysis) return 0;
+    return Math.max(0,move[1]-(s.rank>1 && behavior.part==='claw' && s.enemy.parts.claw.broken ? 1 : 0)-(s.slow?2:0));
+  }
+  function currentDamage(s, h) {
+    const b = behaviorOf(s);
+    const physical = !b.element || s.enemy.parts.head.broken;
+    const base = b.damage + (physical && enraged(s) ? 1 : 0);
+    const armor = physical ? hunterArmor(h) : waterResistance(h);
+    return { physical, value:Math.max(0,base-armor), base };
+  }
+  function finishMonster(s) {
+    const b = behaviorOf(s);
+    if (s.enemy.hadStatus.poison) hurtEnemy(s,2,'毒伤');
+    if (s.finished) return;
+    for (const key of Object.keys(s.enemy.hadStatus)) delete s.enemy.status[key];
+    s.decoy = null;
+    s.flash = false;
+    s.slow = false;
+    s.hunters.forEach(h => { h.blockArmor=0; });
+    s.enemy.discard.push(s.enemy.active);
+    s.remainingTurns = s.rampage ? 0 : b.turns;
+    s.rampage = false;
+    s.limit = b.limit;
+    nextHunter(s);
+  }
+  function nextHunter(s) {
+    if (s.finished) return;
+    if (!s.remainingTurns) {
+      if (s.turn && s.turn.index !== null) s.lastHunter = s.turn.index;
+      startMonster(s);
+      return;
+    }
+    if (s.hunters.every(h => !h.ready)) s.hunters.forEach(h => { h.ready = true; });
+    s.turn = null;
+    set(s,'select-hunter');
+  }
+  function startHunter(s,index,place) {
+    const h = s.hunters[index];
+    if (h.pos === null) {
+      if (place === undefined) {
+        set(s,'revive',{ hunter:index });
+        return;
+      }
+      h.pos = place;
+      h.hp = 8;
+      h.status = {};
+      refill(s,h);
+      log(s,`${hunterName(h)}从营地返回。`);
+    }
+    for (let i=h.stamina.length-1;i>=0;i--) {
+      if (h.stamina[i].up && cardOf(h,h.stamina[i].id).effect === 'guard') discardSlot(h,i);
+    }
+    s.turn = { index, walked:false, rock:false, mode:null, played:0, potion:false, sharpen:false,
+      spent:[], addDraw:0, addBreak:0, bonusBreak:s.nextBonusBreak, demon:false, endStatuses:{}, expired:false, mixed:false };
+    s.nextBonusBreak=0;
+    set(s,'hunter');
+    log(s,`${hunterName(h)}开始行动。`);
+  }
+  function hurtHunter(s,h,amount,source,feed) {
+    if (amount <= 0) return;
+    h.hp = Math.max(0,h.hp-amount);
+    log(s,`${hunterName(h)}受到 ${amount} 点${source}伤害。`);
+    if (feed && s.enemy.hp < missionOf(s).hp && !(s.rank===3 && s.enemy.parts.belly.broken)) {
+      s.enemy.hp++;
+      log(s,`暴食 · 大凶豺龙回复 1 点生命。`);
+    }
+    if (h.hp > 0) return;
+    h.pos = null;
+    h.status = {};
+    clearStamina(h);
+    s.faints++;
+    log(s,`${hunterName(h)}力尽，弃置 2 张时间牌。`);
+    if (s.faints >= 3) { finishQuest(s,false,'猎人累计力尽三次'); return; }
+    spendTime(s,2);
+  }
+  function hurtEnemy(s,amount,source) {
+    s.enemy.hp = Math.max(0,s.enemy.hp-amount);
+    if (amount) log(s,`${source} · 大凶豺龙失去 ${amount} 点生命。`);
+    if (!s.enemy.hp) finishQuest(s,true,'狩猎成功');
+  }
+  function moveHunter(s,index,pos) {
+    const h = s.hunters[index];
+    h.pos = pos;
+    if (missionOf(s).ponds.includes(pos) && h.damageDeck.length) {
+      h.damageDiscard.push(h.damageDeck.shift());
+      log(s,`${hunterName(h)}进入水洼，弃掉 1 张伤害牌。`);
+    }
+  }
+  function markEnemy(s,key,amount = 1) {
+    s.enemy.marks[key] = (s.enemy.marks[key] || 0) + amount;
+    if (s.enemy.marks[key] >= thresholds[key]) {
+      s.enemy.marks[key] = 0;
+      s.enemy.status[key] = true;
+      log(s,`怪物受到${statusName[key]}。`);
+    }
+  }
+  function markBreak(s,key,amount) {
+    const part = s.enemy.parts[key];
+    if (part.broken || amount <= 0) return;
+    part.hits = Math.min(part.threshold,part.hits+amount);
+    if (part.hits === part.threshold) {
+      part.broken = true;
+      log(s,`${C.parts[key].zh}已破坏。`);
+      if (key === 'belly' && s.rank<3) hurtEnemy(s,5,'腹部破坏');
+    }
+  }
+  function addHunterStatus(s,index,key) {
+    const h = s.hunters[index];
+    if (h.pos === null) return;
+    log(s,`${hunterName(h)}受到${statusName[key]}。`);
+    if (key === 'stun' && h.stamina.length < 5 && h.hand.length) {
+      set(s,'stun',{ hunter:index });
+    } else if (key === 'paralysis' && h.hand.length > 2) {
+      set(s,'paralysis',{ hunter:index });
+    } else if (['poison','sleep','blast'].includes(key)) {
+      h.status[key] = true;
+      if (s.turn?.index === index && s.turn.endStatuses[key]) delete s.turn.endStatuses[key];
+    }
+  }
+  function finishQuest(s, win, reason) {
+    if (s.finished) return;
+    s.finished = { win, reason, drops:[], rolls:[[],[]], broken:partKeys.filter(k=>s.enemy.parts[k].broken) };
+    s.phase = 'finished';
+    s.queue = [];
+    if (win && !s.exercise) {
+      for (const [index,hunter] of s.hunters.entries()) {
+        const drops = {};
+        for (const part of s.finished.broken) {
+          const key = { head:'mane',claw:'claw',belly:'hide' }[part];
+          drops[key] = (drops[key] || 0)+1;
+        }
+        for (const [key,count] of Object.entries(drops)) grant(hunter,key,count);
+        s.finished.drops[index] = drops;
+        s.finished.rolls[index]=Array.from({length:s.rank+2+s.rewardBonus},()=>die(s));
+      }
+    }
+    set(s,'result');
+  }
+  function rewardTarget(s) {
+    return (s.finished?.rolls || []).findIndex(rolls=>rolls.length);
+  }
+  function redeem(s, selected) {
+    const hunter=rewardTarget(s);
+    if (hunter<0 || !Array.isArray(selected) || !selected.length) return false;
+    const rolls=s.finished.rolls[hunter];
+    const indexes=[...new Set(selected)];
+    if (indexes.some(i=>!Number.isInteger(i)||i<0||i>=rolls.length)) return false;
+    const total=indexes.reduce((sum,i)=>sum+rolls[i],0);
+    const key=C.rewards[total];
+    if (!key) return false;
+    s.finished.rolls[hunter]=rolls.filter((_,i)=>!indexes.includes(i));
+    const drops=s.finished.drops[hunter];
+    drops[key]=(drops[key] || 0)+1;
+    grant(s.hunters[hunter],key,1);
+    return true;
+  }
+  function stepCells(s,h,from,direction) {
+    const enemyDistance = distance(from,s.enemy.pos);
+    return neighbors(from).filter(pos => pos !== s.enemy.pos && (
+      !direction || (direction === 'away' ? distance(pos,s.enemy.pos) > enemyDistance : distance(pos,s.enemy.pos) < enemyDistance)
+    ));
+  }
+  function withinReach(s,h,from,steps,range,direction) {
+    if (distance(from,s.enemy.pos) <= range) return true;
+    if (!steps) return false;
+    return stepCells(s,h,from,direction).some(pos => withinReach(s,h,pos,steps-1,range,direction));
+  }
+  function availableParts(s,h) {
+    const arcsHere = arcs(s.enemy.pos,s.enemy.facing,h.pos);
+    return partKeys.filter(k => C.parts[k].arc.some(arc => arcsHere.includes(arc)));
+  }
+  function cardReason(s,index) {
+    const turn = s.turn;
+    const h = s.hunters[turn.index];
+    const card = cardOf(h,h.hand[index]);
+    if (!card) return '手牌中没有这张牌。';
+    if (turn.expired) return '当前猎人的行动阶段已经结束。';
+    if (turn.mode === 'prep' && !turn.mixed) return '本回合已选择准备行动。';
+    if (card.reaction) return '受到怪物攻击时使用。';
+    if (card.stamina !== 'none' && h.status.sleep) return '睡眠时不能把手牌打到耐力板上。';
+    if (card.stamina !== 'none' && h.stamina.length >= 5) return '五个耐力格已满。';
+    if (card.stamina !== 'none' && !card.free && turn.played >= s.limit) return '已达到该行为牌规定的出牌上限。';
+    if (card.combo && h.stamina.filter(slot=>slot.up).length < card.combo) return `需要 ${card.combo} 张正面朝上的耐力牌。`;
+    if (card.draw && !withinReach(s,h,h.pos,card.before || 0,card.range,card.direction)) return '超出攻击射程。';
+    return '';
+  }
+  function moveChoices(s) {
+    const pending = s.pending;
+    switch (pending.type) {
+      case 'place': case 'revive': return starts.filter(pos=>pos!==s.enemy.pos);
+      case 'enemy-choice': return pending.cells;
+      case 'displace': {
+        const cells = neighbors(s.enemy.pos);
+        const forward = cells.filter(pos=>arcs(s.enemy.pos,pending.facing,pos).includes('front'));
+        return forward.length ? forward : cells;
+      }
+      case 'decoy': {
+        const pos = s.hunters[pending.hunter].pos;
+        return [pos,...neighbors(pos)].filter(cell=>cell!==s.enemy.pos);
+      }
+      case 'move': {
+        const h = s.hunters[pending.hunter];
+        let cells = stepCells(s,h,h.pos,pending.direction);
+        if (pending.range) cells = cells.filter(pos => withinReach(s,h,pos,pending.left-1,pending.range,pending.direction));
+        return cells;
+      }
+      default: return [];
+    }
+  }
+  function moveDone(s) {
+    const p = s.pending;
+    if (p.type !== 'move') return false;
+    const h = s.hunters[p.hunter];
+    return !p.range || distance(h.pos,s.enemy.pos)<=p.range;
+  }
+  function offerMove(s, hunter, purpose, left, continuation = {}) {
+    if (!left) return false;
+    set(s,'move',{ hunter,purpose,left,moved:0,...continuation });
+    if (moveChoices(s).length) return true;
+    return false;
+  }
+  function attackStep(s, attack) {
+    const h = s.hunters[s.turn.index];
+    const card = cardOf(h,attack.id);
+    if (card.draw) {
+      set(s,'part',{ attack, parts:availableParts(s,h) });
+    } else {
+      executeCard(s,attack);
+    }
+  }
+  function attemptCard(s,index) {
+    const h = s.hunters[s.turn.index];
+    const id = h.hand[index];
+    const card = cardOf(h,id);
+    const attack = { id,index,moved:0 };
+    if (card.before && offerMove(s,s.turn.index,'attack-before',card.before,
+      { attack,range:card.range,direction:card.direction })) return;
+    attackStep(s,attack);
+  }
+  function executeCard(s, attack, part = null) {
+    const turn = s.turn;
+    const h = s.hunters[turn.index];
+    const card = cardOf(h,attack.id);
+    const currentSlot = h.stamina.length + 1;
+    h.hand.splice(attack.index,1);
+    turn.mode = 'fight';
+    let draw = card.draw, breaks = card.break || 0;
+    if (draw) {
+      switch (card.effect) {
+        case 'overhead': draw += turn.spent.filter(id=>id===attack.id).length; break;
+        case 'truecharge': draw += currentSlot === 5 ? 2 : 0; break;
+        case 'advancing': draw += turn.spent.includes('backstep') ? 1 : 0; break;
+        case 'lunging': draw += turn.spent.length === 0 ? 1 : 0; break;
+        case 'charged': draw += distance(h.pos,s.enemy.pos) === 1 ? 1 : 0; break;
+        case 'dance': draw -= attack.moved ? 1 : 0; break;
+      }
+      draw += turn.addDraw + (turn.demon ? 2 : 0);
+      breaks += turn.addBreak + turn.bonusBreak;
+      turn.addDraw = 0;
+      turn.addBreak = 0;
+    }
+    if (card.stamina === 'none' || (card.effect === 'jump' && currentSlot === 5)) h.attackDiscard.push(attack.id);
+    else h.stamina.push({ id:attack.id, up:true });
+    if (card.stamina !== 'none' && !card.free) turn.played++;
+    turn.spent.push(attack.id);
+    log(s,`${hunterName(h)}打出「${card.zh}」。`);
+    if (draw && part) {
+      const pulled = h.damageDeck.splice(0,draw);
+      h.damageDiscard.push(...pulled);
+      const armor = card.ignoreArmor ? 0 : Math.max(0,s.enemy.parts[part].armor-(s.enemy.status.blast?1:0));
+      const total = pulled.length ? Math.max(1,pulled.reduce((n,v)=>n+v,0)-armor) : 0;
+      s.lastHit = { cards:pulled, armor, total, part };
+      s.goalStats.attacks++;
+      if (total) {
+        s.enemy.hp = Math.max(0,s.enemy.hp-total);
+        log(s,`${C.parts[part].zh} · 伤害牌 ${pulled.join(' + ')}，护甲 ${armor}，造成 ${total} 点伤害。`);
+      } else log(s,`伤害牌堆已空。可以用准备行动磨利。`);
+      if (card.status) markEnemy(s,card.status);
+      markBreak(s,part,breaks);
+      if (s.enemy.hp === 0) finishQuest(s,true,'狩猎成功');
+      if (s.finished) return;
+    }
+    switch (card.effect) {
+      case 'charge': turn.addBreak++; break;
+      case 'coating': turn.addBreak++; turn.addDraw++; break;
+      case 'sidestep': turn.addDraw++; break;
+      case 'demon': if (currentSlot === 1) turn.demon = true; break;
+      case 'feint': if (h.stamina.length) { set(s,'feint',{ hunter:turn.index, left:2 }); return; } break;
+    }
+    if (card.stamina === 'end') turn.expired = true;
+    if (card.discardSelf && h.stamina.at(-1)?.id===attack.id) {
+      set(s,'discard-self',{ hunter:turn.index, card:attack.id });
+      return;
+    }
+    if (card.after && offerMove(s,turn.index,'attack-after',card.after)) return;
+    set(s,'hunter');
+  }
+  function finishMove(s) {
+    const p = s.pending;
+    switch (p.purpose) {
+      case 'attack-before': p.attack.moved=p.moved; attackStep(s,p.attack); break;
+      case 'tactical': case 'dodge': advance(s); break;
+      default: set(s,'hunter');
+    }
+  }
+  function useCardDown(h,index) {
+    const [id] = h.hand.splice(index,1);
+    h.stamina.push({ id,up:false });
+  }
+  function endHunter(s) {
+    const h = s.hunters[s.turn.index];
+    if (!s.time.length) { finishQuest(s,false,'时间牌用尽'); return; }
+    s.timeCard = s.time.shift();
+    s.elapsed++;
+    s.turn.endStatuses = { ...h.status };
+    h.ready = false;
+    discardSlot(h);
+    log(s,`翻开时间牌「${C.timeCards[s.timeCard].zh}」。`);
+    set(s,'time',{ hunter:s.turn.index });
+  }
+  function resolveTime(s) {
+    const index = s.turn.index, h = s.hunters[index], key=s.timeCard;
+    refill(s,h);
+    addTasks(s,{kind:'finish-time'});
+    switch (key) {
+      case 'tactical':
+        addTasks(s,...s.hunters.flatMap((hunter,i)=>hunter.pos === null ? [] : [{kind:'tactical',hunter:i}]));
+        break;
+      case 'threat':
+        [s.hunters[0].threat,s.hunters[1].threat] = [s.hunters[1].threat,s.hunters[0].threat];
+        break;
+      case 'brief':
+        if (h.stamina.length) { set(s,'time-discard',{ hunter:index, all:false }); return; }
+        break;
+      case 'litchi':
+        if (h.stamina.length) { set(s,'time-discard',{ hunter:index, all:true }); return; }
+        break;
+      case 'misread': s.misread++; break;
+      case 'roar': { const roll=die(s); log(s,`咆哮掷出 ${roll}。`); spendTime(s,roll); break; }
+      case 'sleeps':
+        s.enemy.hp = Math.min(missionOf(s).hp,s.enemy.hp+5);
+        Object.values(s.enemy.parts).forEach(part=>{ if (!part.broken) part.hits=Math.max(0,part.hits-1); });
+        log(s,'怪物回复生命，未破坏部位各失去一枚破坏标记。');
+        break;
+      case 'rampage': s.rampage=true; break;
+      case 'escape':
+        if (spendTime(s,4)) addTasks(s,...s.hunters.map((_,i)=>({kind:'escape-rest',hunter:i})));
+        break;
+      case 'vespoid':
+        addHunterStatus(s,index,'paralysis');
+        if (s.pending.type === 'paralysis') return;
+        break;
+      case 'boulder': {
+        const roll = die(s);
+        log(s,`悬空巨石掷出 ${roll}。`);
+        hurtEnemy(s,roll<=3?5:2,'落石');
+        break;
+      }
+      case 'nitro': case 'poison': case 'sleeptoad': case 'paratoad': {
+        const roll = die(s);
+        log(s,`${C.timeCards[key].zh}掷出 ${roll}。`);
+        if (roll >= 4) {
+          addHunterStatus(s,index,key==='nitro'?'blast':C.timeCards[key].effect);
+          if (s.pending.type === 'stun' || s.pending.type === 'paralysis') return;
+        } else if (key === 'nitro') {
+          set(s,'time-break',{ parts:partKeys.filter(part=>!s.enemy.parts[part].broken) });
+          return;
+        } else markEnemy(s,C.timeCards[key].effect);
+        break;
+      }
+      case 'rush':
+        addTasks(s,...s.hunters.flatMap((hunter,i)=>hunter.pos===null?[]:[{kind:'tactical',hunter:i,steps:2}]));
+        break;
+      case 'slayer': s.rewardBonus++; break;
+      case 'unavenged':
+        for (const hunter of s.hunters) {
+          if (hunter.pos!==null) hurtHunter(s,hunter,2,'未能雪耻',false);
+          if (s.finished) return;
+        }
+        break;
+      case 'favor': s.nextBonusBreak++; break;
+      case 'guardian': s.slow=true; break;
+    }
+    advance(s);
+  }
+  function finalTime(s) {
+    const h = s.hunters[s.turn.index];
+    if (h.pos !== null && s.turn.endStatuses.poison) hurtHunter(s,h,2,'毒',false);
+    if (s.finished) return;
+    Object.keys(s.turn.endStatuses).forEach(key=>delete h.status[key]);
+    s.remainingTurns--;
+    nextHunter(s);
+  }
+  function advance(s) {
+    while (s.queue.length && !s.finished) {
+      const task = s.queue.shift();
+      const enemy = s.enemy;
+      switch (task.kind) {
+        case 'face':
+          enemy.facing=facingTo(enemy.pos,targetPos(s),enemy.facing);
+          break;
+        case 'enemy-move': {
+          enemy.facing=facingTo(enemy.pos,targetPos(s),enemy.facing);
+          if (!task.left) break;
+          const options = movementOptions(s,task.direction);
+          if (options.length > 1) { set(s,'enemy-choice',{ cells:options, task }); return; }
+          if (options.length) putEnemy(s,options[0],task);
+          break;
+        }
+        case 'displace':
+          set(s,'displace',{ hunter:task.hunter,facing:task.facing });
+          return;
+        case 'enemy-attack': {
+          const targets = s.hunters.flatMap((hunter,index)=>predictedHit(s,hunter) ? [{kind:'hit',hunter:index}] : []);
+          if (!targets.length) log(s,'怪物攻击落空。');
+          addTasks(s,...targets);
+          break;
+        }
+        case 'hit': {
+          const dodge = enemy.hadStatus.stun ? 1 : behaviorOf(s).dodge + (enraged(s)?1:0);
+          set(s,'dodge',{ hunter:task.hunter, dodge });
+          return;
+        }
+        case 'finish-monster': finishMonster(s); return;
+        case 'finish-time': finalTime(s); return;
+        case 'tactical':
+          if (offerMove(s,task.hunter,'tactical',task.steps||1)) return;
+          break;
+        case 'escape-rest':
+          set(s,'escape-rest',{ hunter:task.hunter, sharp:false, drank:false });
+          return;
+      }
+    }
+  }
+
+  function dispatch(s, command, value) {
+    const p = s.pending;
+    if (!p) return false;
+    const turn = s.turn;
+    const h = s.hunters[p.hunter ?? turn?.index];
+    switch (p.type) {
+      case 'palico-setup':
+        if (command !== 'palico-pick' || !p.offers.includes(value)) return false;
+        h.palico=value;
+        if (p.hunter === 0) set(s,'palico-setup',{ hunter:1,offers:shuffle(s,Object.keys(palicoes).filter(id=>id!==value)).slice(0,2) });
+        else enterTrail(s,s.entry);
+        break;
+      case 'trail': {
+        const option = C.trail[s.entry].options[value];
+        if (command !== 'trail' || !option || !canTake(s,option.requires)) return false;
+        if (option.effects.barter) { set(s,'barter',{ choices:[], option }); break; }
+        trailEffects(s,option.effects,option.to);
+        break;
+      }
+      case 'barter':
+        if (command==='cancel') { set(s,'trail'); break; }
+        if (command==='pay') {
+          if (p.choices.length!==3) return false;
+          for (const [i,k] of p.choices) s.hunters[i].loot[k]--;
+          trailEffects(s,p.option.effects,p.option.to);
+          break;
+        }
+        if (command!=='payment' || p.choices.length>=3 || !Array.isArray(value) ||
+            (s.hunters[value[0]]?.loot[value[1]] || 0)<=p.choices.filter(([i,k])=>i===value[0]&&k===value[1]).length) return false;
+        p.choices.push(value);
+        break;
+      case 'trail-offer':
+        if (command!=='tracks') return false;
+        for (const [index,amount] of p.offered.entries()) {
+          if (value.includes(index)) s.tracks.push({ value:amount,revealed:true });
+          else s.trackSupply.push(amount);
+        }
+        s.trackSupply=shuffle(s,s.trackSupply);
+        enterTrail(s,p.next);
+        break;
+      case 'encounter':
+        if (command !== 'hunt') return false;
+        enterHunt(s);
+        break;
+      case 'place': case 'revive': case 'displace': case 'enemy-choice': case 'decoy': case 'move':
+        if (command === 'move-done' && moveDone(s)) { finishMove(s); break; }
+        if (command !== 'cell' || !moveChoices(s).includes(value)) return false;
+        if (p.type === 'place') {
+          moveHunter(s,p.hunter,value);
+          if (p.hunter===0) set(s,'place',{hunter:1});
+          else startMonster(s);
+        } else if (p.type === 'revive') startHunter(s,p.hunter,value);
+        else if (p.type === 'enemy-choice') { putEnemy(s,value,p.task); advance(s); }
+        else if (p.type === 'displace') { moveHunter(s,p.hunter,value); advance(s); }
+        else if (p.type === 'decoy') { s.decoy=value; h.palicoUses++; set(s,'hunter'); }
+        else {
+          if (p.purpose==='sprint' && !p.moved) useCardDown(h,p.index);
+          if (p.purpose==='walk') turn.walked=true;
+          if (p.purpose==='rock') turn.rock=true;
+          moveHunter(s,p.hunter,value);
+          p.moved++;
+          p.left--;
+          if (!p.left || !moveChoices(s).length) finishMove(s);
+        }
+        break;
+      case 'monster-reveal': {
+        if (command!=='monster') return false;
+        const b=behaviorOf(s), disabled=s.enemy.hadStatus.sleep || s.enemy.target===null || s.flash && (b.before || b.after);
+        if (!disabled) {
+          if (b.before) s.queue.push({kind:'enemy-move',direction:b.before[0],left:movementLength(s,b.before,b)});
+          s.queue.push({kind:'enemy-attack'});
+          if (b.after) s.queue.push({kind:'enemy-move',direction:b.after[0],left:movementLength(s,b.after,b)});
+        }
+        else if (s.flash && (b.before || b.after)) log(s,'闪光虫笼 · 跳过怪物的移动和攻击。');
+        s.queue.push({kind:'finish-monster'});
+        advance(s);
+        break;
+      }
+      case 'dodge': {
+        if (command==='block') {
+          if (h.hand[value]!=='block' || h.weapon!=='great' || h.blockArmor) return false;
+          h.attackDiscard.push(h.hand.splice(value,1)[0]);
+          h.blockArmor=3;
+          log(s,'大剑防御 · 本次怪物回合 +3 护甲。');
+          break;
+        }
+        if (command==='dodge') {
+          const indexes = [...new Set(value)].sort((a,b)=>b-a);
+          if (h.status.sleep || indexes.length+h.stamina.length>5 ||
+              indexes.some(i=>!Number.isInteger(i)||!h.hand[i])) return false;
+          const agility = indexes.reduce((sum,i)=>sum+cardOf(h,h.hand[i]).agility,0);
+          if (agility < p.dodge) return false;
+          const down = indexes.map(i=>h.hand[i]);
+          indexes.forEach(i=>h.hand.splice(i,1));
+          h.stamina.push(...down.reverse().map(id=>({id,up:false})));
+          s.goalStats.dodges++;
+          log(s,`${hunterName(h)}用 ${agility} 点敏捷成功闪避。`);
+          if (!offerMove(s,p.hunter,'dodge',agility)) advance(s);
+          break;
+        }
+        if (command!=='take-hit') return false;
+        const damage=currentDamage(s,h);
+        hurtHunter(s,h,damage.value,damage.physical?'物理':'水属性',true);
+        if (s.finished) break;
+        if (targetPos(s)===null) s.enemy.target=availableTarget(s,behaviorOf(s).target);
+        const status=behaviorOf(s).status;
+        if (status && damage.value>0 && h.pos!==null) {
+          addHunterStatus(s,p.hunter,status);
+          if (s.pending.type==='stun') break;
+        }
+        advance(s);
+        break;
+      }
+      case 'stun':
+        if (command!=='status-card' || !h.hand[value]) return false;
+        useCardDown(h,value);
+        advance(s);
+        break;
+      case 'paralysis':
+        if (command!=='status-card' || !h.hand[value]) return false;
+        h.attackDiscard.push(h.hand.splice(value,1)[0]);
+        if (h.hand.length===2) advance(s);
+        break;
+      case 'select-hunter':
+        if (command!=='hunter' || !s.hunters[value]?.ready) return false;
+        startHunter(s,value);
+        break;
+      case 'hunter':
+        if (command==='end') { endHunter(s); break; }
+        if (turn.expired) return false;
+        if (command==='attack') {
+          if (cardReason(s,value)) return false;
+          attemptCard(s,value);
+        } else if (command==='walk' || command==='rock') {
+          const available=command==='walk'?!turn.walked:!turn.rock&&missionOf(s).rocks.includes(h.pos);
+          if (!available) return false;
+          if (!offerMove(s,turn.index,command,1)) set(s,'hunter');
+        } else if (command==='sprint') {
+          if (!h.hand[value] || h.stamina.length>=5 || h.status.sleep || !cardOf(h,h.hand[value]).agility) return false;
+          if (!offerMove(s,turn.index,'sprint',cardOf(h,h.hand[value]).agility,{ index:value })) set(s,'hunter');
+        } else if (command==='sharpen') {
+          if (turn.mode==='fight' && !turn.mixed || turn.sharpen || !h.damageDiscard.length) return false;
+          turn.mode='prep'; turn.sharpen=true; sharpen(s,h);
+        } else if (command==='potion') {
+          if (turn.mode==='fight' && !turn.mixed || turn.potion || !s.potions) return false;
+          turn.mode='prep'; turn.potion=true; drink(s,h);
+        } else if (command==='fast-eating') {
+          if (!isArmored(h,'helm') || h.helmUsed) return false;
+          h.helmUsed=true; turn.mixed=true;
+          log(s,'大凶豺龙头盔 · 此回合可以同时使用战斗与准备行动。');
+        } else if (command==='palico') {
+          if (!canPalico(h) || !h.palico) return false;
+          if (h.palico==='vigor') set(s,'palico-heal',{hunter:turn.index});
+          if (h.palico==='shield') set(s,'decoy',{hunter:turn.index});
+          if (h.palico==='flash') {
+            if (distance(h.pos,s.enemy.pos)>2) return false;
+            h.palicoUses++; s.flash=true;
+            log(s,'闪光虫笼 · 怪物下一张带有移动的行为会被打断。');
+          }
+        } else return false;
+        break;
+      case 'palico-heal':
+        if (command==='cancel') { set(s,'hunter'); break; }
+        if (command!=='heal' || !s.hunters[value] || s.hunters[value].pos===null ||
+            distance(h.pos,s.hunters[value].pos)>2) return false;
+        s.hunters[value].hp=8;
+        h.palicoUses++;
+        log(s,`回复蜜虫 · ${hunterName(s.hunters[value])}回满生命。`);
+        set(s,'hunter');
+        break;
+      case 'part':
+        if (command!=='part' || !p.parts.includes(value)) return false;
+        executeCard(s,p.attack,value);
+        break;
+      case 'feint':
+        if (command==='skip') { set(s,'hunter'); break; }
+        if (command!=='discard-slot' || !h.stamina[value]) return false;
+        discardSlot(h,value);
+        if (!--p.left || !h.stamina.length) set(s,'hunter');
+        break;
+      case 'discard-self':
+        if (!['keep','discard'].includes(command)) return false;
+        if (command==='discard') discardSlot(h);
+        set(s,'hunter');
+        break;
+      case 'time':
+        if (command==='time-discard-hand' && h.hand[value]) { h.attackDiscard.push(h.hand.splice(value,1)[0]); break; }
+        if (command!=='time-resolve') return false;
+        resolveTime(s);
+        break;
+      case 'time-discard':
+        if (!['skip','clear','discard-slot'].includes(command)) return false;
+        if (command==='clear' && p.all) clearStamina(h);
+        else if (command==='discard-slot' && !p.all && h.stamina[value]) discardSlot(h,value);
+        advance(s);
+        break;
+      case 'time-break':
+        if (command==='part' && p.parts.includes(value)) markBreak(s,value,1);
+        else if (command!=='skip') return false;
+        advance(s);
+        break;
+      case 'escape-rest':
+        if (command==='skip') { advance(s); break; }
+        if (command==='sharpen' && !p.sharp) { sharpen(s,h); p.sharp=true; }
+        else if (command==='potion' && !p.drank && s.potions && h.pos!==null) { drink(s,h); p.drank=true; }
+        else return false;
+        break;
+      case 'result': return command==='reward' && redeem(s,value);
+      default: return false;
+    }
+    return true;
+  }
+
+  function tutorialRun() {
+    const s=newRun({seed:614023,practice:true,guide:true});
+    s.exercise=true;
+    for (let i=0;i<2;i++) dispatch(s,'palico-pick',s.pending.offers[0]);
+    enterHunt(s);
+    s.hunters[0].pos=26;
+    s.hunters[0].hand=['tackle','charge','rising','overhead','block'];
+    s.hunters[0].attackDeck=['overhead','wide','jump','truecharge','charge','tackle','tackle','jump','block','overhead','overhead','wide','rising','rising','truecharge'];
+    s.hunters[0].damageDeck=[2,1,2,1,1,2,1,1,2,1,1,3];
+    s.hunters[1].pos=33;
+    s.enemy.pos=15;
+    s.enemy.facing=4;
+    s.enemy.hp=16;
+    s.enemy.deck=['bite','slam','forward',...s.enemy.deck.filter(k=>!['bite','slam','forward'].includes(k))];
+    s.time=['brief','keep','tactical',...s.time.slice(0,14)];
+    s.remainingTurns=2;
+    s.limit=3;
+    s.potions=1;
+    log(s,'训练安排 · 首轮从猎人开始，牌序与怪物生命为练习预设。');
+    startHunter(s,0);
+    return s;
+  }
+
+  return { newRun, tutorialRun, dispatch, moveChoices, moveDone, canTake, cardReason, cardOf, weaponOf,
+    behaviorOf, missionOf, currentDamage, arcs, distance, cellName, isNode, starts, bushes, vectors,
+    palicoes, targetPos, rewardTarget, hunterArmor, canPalico, isArmored };
+})();
+
+(() => {
+  'use strict';
+  const C=HuntContent, G=HuntEngine, A=HuntArt;
+  const storageKey='ancient-forest-tabletop-v1';
+  const preloadKey='ancient-forest-preload-art';
+  const app=document.getElementById('app');
+  const dialog=document.getElementById('viewer');
+  const toast=document.getElementById('toast');
+  const localArt=new Map();
+  const preparedArt=new Set();
+  const artKeys=Object.keys(A);
+  let preloadEnabled=false;
+  let preloading=false;
+  let preloadFailures=0;
+  const defaultState=()=>({version:1, profile:{weapons:['great','shield'],loot:[{},{}],equipment:[{},{}],
+    cleared:[],days:0,assignedPlayed:false,investigation:0,history:[],potions:0}, run:null,training:null,guide:false});
+  let data=defaultState();
+  let saveOkay=true;
+  try {
+    preloadEnabled=localStorage.getItem(preloadKey)==='1';
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.version===1 && saved.profile?.weapons?.length===2) data=saved;
+  } catch (error) {
+    saveOkay=false;
+  }
+  let page = data.run ? 'game' : 'home';
+  let roster=[...data.profile.weapons];
+  let selectedHunter=0;
+  let selections=new Set();
+  let selectedCard=null;
+  let catalogFilter='great';
+  let query='';
+  let guidePage=0;
+  let toastTimer;
+  let previousPhase;
+  const profile=()=>data.profile;
+  const session=()=>page==='practice' ? data.training : data.run;
+  const titleText=key=>C.weapons[key].zh;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+  })[char]);
+  const asJson=value=>esc(JSON.stringify(value));
+  function urlFor(asset) {
+    if (localArt.has(asset)) return localArt.get(asset);
+    const source=A[asset];
+    if (source.startsWith('data:')) {
+      const encoded=source.split(',')[1];
+      const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+      localArt.set(asset,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+      return localArt.get(asset);
+    }
+    return source;
+  }
+  const image=(asset, cls='', label='')=> A[asset] ? `<img class="${cls}" src="${urlFor(asset)}" alt="${esc(label)}" draggable="false">` : '';
+  const icon=(asset, label='')=> image(asset,'icon',label);
+  const assetButton=(asset, name, cls='')=>`<button type="button" class="art-button ${cls}" data-act="view" data-value="${asJson([asset,name])}" title="放大查看 · ${esc(name)}">${image(asset,'art',name)}</button>`;
+  const button=(label,action,value,cls='',disabled=false,desc='') => `<button type="button" class="btn ${cls}" data-act="${action}" ${value!==undefined?`data-value="${asJson(value)}"`:''} ${disabled?'disabled':''} ${desc?`title="${esc(desc)}"`:''}>${label}</button>`;
+  const zhEn=item=>`<span class="zh">${esc(item.zh)}</span><span class="en">${esc(item.en)}</span>`;
+  const amount=(asset,num,label)=>`<span class="amount" title="${esc(label)}">${icon(asset,label)}<b>${num}</b></span>`;
+  const difficulty=rank=>`<span class="rank rank-${rank}" aria-label="${rank} 星">${'★'.repeat(rank)}</span>`;
+  const head=(title,desc='')=>`<div class="section-head"><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div>`;
+  const EMPTY='暂无';
+  const keyByMode = {
+    walk:'步行', rock:'岩石步行', sprint:'冲刺', dodge:'闪避后移动', tactical:'战术移动',
+    'attack-before':'出牌前移动','attack-after':'出牌后移动',
+  };
+  const guides=[
+    { title:'找脚印，再看导虫', en:'Gathering Phase', asset:'icon-track',
+      text:'任务从《任务书》指定条目开始。每项选择可能花掉时间牌，带来素材、药水或踪迹。遭遇时翻开踪迹，合计的导虫点数决定第 11 张怪物行为牌。', cue:'正式任务里先找条目 1。把每条选项的成本和收益同桌友读一遍。' },
+    { title:'读行为牌，先看目标', en:'Monster Behaviour', asset:'behavior-3a3cd9',
+      text:'从左到右读行为牌。先看最近或最远目标，再看移动、攻击范围和扇区。距离相同时比较威胁值。最右边决定接下来能行动几次、每次最多打几张牌。', cue:'坐标和方向箭头与原盘对应。对角线也算相邻。' },
+    { title:'分清攻击牌和伤害牌', en:'Attack and Damage Cards', asset:'great-3c06f0',
+      text:'你从手里打出的是攻击牌。爆闪图标表示要从另一叠伤害牌抽几张。攻击之前须进射程，并从当前扇区能触及的怪物部位中选一个。', cue:'练习局先选肩撞。它能先移动 1 格，再打正面的头部。' },
+    { title:'留一格耐力来闪避', en:'Stamina and Dodge', asset:'tile-04c174',
+      text:'正面攻击和背面冲刺共用五个耐力格。遭到攻击时，打出若干背面牌，敏捷总和达到行为牌的闪避值才算成功。闪避后还能按敏捷值移动。', cue:'练习局先从已有手牌找敏捷够用的组合。剩余耐力格比手里的牌数更重要。' },
+    { title:'磨刀，再翻时间牌', en:'Sharpen and Time Card', asset:'time-59327a',
+      text:'同一回合在战斗行动与准备行动之间二选一，步行和冲刺都能用。磨利会把弃掉的伤害牌洗回原堆。回合末翻时间牌、移走最右耐力牌，再选要换掉的手牌并补到五张。', cue:'时间牌见底时还能继续当前动作，下次必须抽或弃时间牌时任务才失败。' },
+    { title:'破坏部位，回营领取素材', en:'Part Breaks and HQ', asset:'icon-break',
+      text:'星形破坏标记和生命值是两套计数。到达一个部位的门槛就触发破坏效果，成功狩猎后还能拿对应素材。累计三次力尽也会结束任务。', cue:'正式任务完成后，回集会所看结算，再从任务板开启下一难度。' },
+  ];
+
+  function save() {
+    try { localStorage.setItem(storageKey,JSON.stringify(data)); saveOkay=true; }
+    catch (error) { saveOkay=false; }
+  }
+  function notify(message) {
+    toast.textContent=message;
+    toast.hidden=false;
+    window.clearTimeout(toastTimer);
+    toastTimer=window.setTimeout(()=>{toast.hidden=true;},3200);
+  }
+  function updatePreloadStatus() {
+    const progress=document.getElementById('art-preload-progress');
+    const status=document.getElementById('art-preload-status');
+    const retry=document.getElementById('art-preload-retry');
+    const count=preparedArt.size, total=artKeys.length;
+    progress.value=count;
+    progress.hidden=!preloadEnabled;
+    retry.hidden=!preloadEnabled || preloading || !preloadFailures;
+    if (!preloadEnabled) {
+      status.textContent='开启后会在后台准备卡图、棋盘和图标。';
+    } else if (count===total) {
+      status.textContent=`全部 ${total} 项美术素材已就绪。`;
+    } else if (preloading) {
+      status.textContent=`正在加载 ${count} / ${total}。`;
+    } else {
+      status.textContent=`已加载 ${count} / ${total}。${preloadFailures} 项加载失败。`;
+    }
+  }
+  async function prepareArt(asset) {
+    let source=urlFor(asset);
+    const fromSite=!localArt.has(asset);
+    if (fromSite) {
+      const response=await fetch(source,{credentials:'same-origin'});
+      if (!response.ok) throw new Error(`素材加载失败 (${response.status})`);
+      source=URL.createObjectURL(await response.blob());
+    }
+    try {
+      const assetImage=new Image();
+      assetImage.src=source;
+      await assetImage.decode();
+      if (fromSite) localArt.set(asset,source);
+      preparedArt.add(asset);
+    } catch (error) {
+      if (fromSite) URL.revokeObjectURL(source);
+      throw error;
+    }
+  }
+  async function preloadArt() {
+    if (!preloadEnabled || preloading || preparedArt.size===artKeys.length) return;
+    const remaining=artKeys.filter(asset=>!preparedArt.has(asset));
+    let next=0;
+    preloading=true;
+    preloadFailures=0;
+    updatePreloadStatus();
+    async function worker() {
+      while (preloadEnabled && next<remaining.length) {
+        const asset=remaining[next++];
+        try {
+          await prepareArt(asset);
+        } catch (error) {
+          preloadFailures++;
+        }
+        updatePreloadStatus();
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(6,remaining.length)},worker));
+    preloading=false;
+    updatePreloadStatus();
+  }
+  function go(target) {
+    if (target==='game' && !data.run) target='home';
+    if (target==='practice' && !data.training) data.training=G.tutorialRun();
+    page=target;
+    selectedCard=null;
+    selections.clear();
+    previousPhase=session()?.phase || null;
+    save();
+    render();
+    window.scrollTo(0,0);
+  }
+  function showArt(asset,name) {
+    if (!A[asset]) return;
+    dialog.innerHTML=`<div class="viewer-head"><strong>${esc(name)}</strong>${button('关闭','close',undefined,'small')}</div>${image(asset,'viewer-art',name)}`;
+    if (!dialog.open) dialog.showModal();
+  }
+  function metaDropdown() {
+    return `<details class="settings"><summary>设置与存档</summary><div class="settings-content">
+      <div class="art-preload">
+        <label for="art-preload-option"><input type="checkbox" id="art-preload-option" ${preloadEnabled?'checked':''}>预加载全部美术素材</label>
+        <progress id="art-preload-progress" max="${artKeys.length}" aria-label="美术素材加载进度" hidden></progress>
+        <p id="art-preload-status" aria-live="polite"></p>
+        <button type="button" class="btn small" id="art-preload-retry" data-act="preload-art" hidden>重试未加载的素材</button>
+      </div>
+      <p>${saveOkay?'进度保存在当前设备。':'当前环境无法自动存档，请导出存档。'}</p>
+      ${button('导出存档','export',undefined,'small')}
+      ${button('导入存档','import',undefined,'small')}
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div></details>`;
+  }
+  function shell(main) {
+    const active=page==='game'?'home':page==='practice'?'guide':page;
+    const tab=(label,key,asset)=>`<button type="button" class="nav-tab ${key===active?'active':''}" data-act="nav" data-value="${asJson(key)}" ${key===active?'aria-current="page"':''}>${icon(asset)}<span>${label}</span></button>`;
+    return `<header class="topbar"><div class="top-inner">
+      <button type="button" class="brand" data-act="nav" data-value="&quot;home&quot;">${icon('guild-mark')}<span><b>怪物猎人 世界</b><small>MONSTER HUNTER WORLD · 桌游</small></span></button>
+      <nav aria-label="游戏主菜单">${tab('集会所','home','icon-start')}${tab('新手教程','guide','icon-track')}${tab('卡牌图鉴','catalog','icon-cards')}</nav>
+      ${metaDropdown()}
+    </div></header><main id="surface" tabindex="-1" class="surface ${page==='game'||page==='practice'?'in-game':''}">${main}</main>
+    <footer class="footer">单人离线 · 古代树森林 <span>© CAPCOM · 桌游 Steamforged Games · 图包含黑岩汉化</span></footer>`;
+  }
+  function startRank(rank) {
+    if (data.run) { go('game'); return; }
+    const p=profile();
+    if (rank===1 ? p.cleared.includes(1) : !p.cleared.includes(1) || p.investigation>=4) return;
+    if (rank>1 || !p.assignedPlayed) {
+      if (p.days>=25) { notify('已用尽战役天数。可用自由狩猎重练该任务。'); return; }
+      p.days++;
+    }
+    if (rank===1) p.assignedPlayed=true;
+    const entry=rank===1?1:2+p.investigation++;
+    data.run=G.newRun({rank,entry,weapons:p.weapons,potions:p.potions||0,
+      loadout:p.equipment.map((gear,i)=>({...gear,loot:p.loot[i]})),guide:data.guide});
+    go('game');
+  }
+  function freeRank(rank) {
+    if (data.run) { notify('先回到进行中的狩猎。'); return; }
+    data.run=G.newRun({rank,entry:rank===1?1:2,weapons:profile().weapons,practice:true,guide:data.guide});
+    go('game');
+  }
+  function returnHome(s) {
+    if (G.rewardTarget(s)>=0) return;
+    if (page==='practice') {
+      data.training=null;
+      go('guide');
+      return;
+    }
+    if (!s.practice) {
+      const p=profile();
+      p.loot=s.hunters.map(h=>h.loot);
+      p.potions=s.potions;
+      p.history.unshift({rank:s.rank,win:s.finished.win,reason:s.finished.reason,round:s.round});
+      p.history.length=Math.min(p.history.length,12);
+      if (s.finished.win && !p.cleared.includes(s.rank)) p.cleared.push(s.rank);
+    }
+    data.run=null;
+    go('home');
+  }
+  function weaponRow() {
+    const p=profile();
+    return `<section class="panel roster">${head('猎人搭档','单人控制两名猎人。变更搭档会建立新的大凶豺龙进度。')}
+      <div class="hunter-tabs">${roster.map((key,i)=>button(`${icon('icon-'+key)} 猎人 ${i+1} · ${titleText(key)}`,'roster-tab',i,i===selectedHunter?'active':'')).join('')}</div>
+      <div class="weapon-list">${Object.entries(C.weapons).map(([key,w])=>`<button class="weapon-option ${roster[selectedHunter]===key?'selected':''}" data-act="roster-weapon" data-value="${asJson(key)}" ${data.run||roster[1-selectedHunter]===key?'disabled':''}>
+        ${image(w.asset,'weapon-art',w.weapon)}<span class="weapon-copy">${zhEn(w)}<span class="description">${w.description}</span></span></button>`).join('')}</div>
+      ${roster.join()!==p.weapons.join()?button('使用这组搭档','apply-roster',undefined,'primary small'):''}
+    </section>`;
+  }
+  function homeView() {
+    const p=profile(), ongoing=data.run;
+    const ordered=[1,2,3];
+    const canAdvance=rank=>rank===1 ? !p.cleared.includes(1) : p.cleared.includes(1) && p.investigation<4 && p.days<25;
+    const next=ordered.find(rank=>!p.cleared.includes(rank)&&canAdvance(rank)) ?? ordered.find(canAdvance);
+    const entryButton=ongoing ? button('继续狩猎','nav','game','primary') : next ?
+      button('领受任务','start',next,'primary') : button('自由狩猎','free',1,'primary');
+    const hero=`<section class="hero">
+      ${image('hero','hero-cover')}
+      <div class="hero-content"><p class="eyebrow">ANCIENT FOREST</p><h1>古代树森林</h1>
+      <p class="hero-sub">与搭档顺着导虫追踪大凶豺龙。摆好猎人、读懂行为牌，在时间耗尽前完成狩猎。</p>
+      <div class="hero-actions">${entryButton}${button('先学怎么玩','nav','guide','bordered')}</div></div>
+      <div class="hero-monster">${image('jagras-mark','species-mark','大凶豺龙标记')}<span>大凶豺龙<small>GREAT JAGRAS</small></span></div>
+    </section>`;
+    const cards=ordered.map(rank=>{
+      const m=C.missions[rank], allowed=canAdvance(rank), cleared=p.cleared.includes(rank);
+      return `<article class="mission-card ${allowed?'':'locked'}">
+        <div class="mission-top">${difficulty(rank)}<span>${cleared?'已完成':allowed?'可出发':'待解锁'}</span></div>
+        <h3>${m.zh}</h3><p class="en">${m.en}</p>
+        <div class="mission-stat">${amount('icon-hp',m.hp,'怪物生命')}${amount('icon-time',m.time,'时间牌')}</div>
+        <div class="mission-actions">${button(ongoing?'进行中':'出发','start',rank,'small',!!ongoing||!allowed)}
+          ${button('自由狩猎','free',rank,'small ghost',!!ongoing, '以起始装备练习该难度，不计入任务进度。')}</div>
+      </article>`;
+    }).join('');
+    const journal=p.history.length?`<section class="panel journal">
+      ${head('狩猎记录')}
+      ${p.history.slice(0,5).map(r=>`<div class="journal-row">${difficulty(r.rank)}<span>${C.missions[r.rank].zh}</span><b>${esc(r.reason)}</b><small>${r.round} 轮</small></div>`).join('')}
+    </section>`:'';
+    const inventory=`<section class="panel camp-bag">${head('素材袋')}
+      <div class="inventory-columns">${p.weapons.map((key,i)=>`<div><h3>${icon('icon-'+key)} ${titleText(key)}</h3>${lootView(p.loot[i])}</div>`).join('')}</div>
+    </section>`;
+    return `${hero}<section class="mission-section"><div class="section-head task-head"><div><h2>任务板</h2><p>指定任务完成后解锁调查与历战，共有四次调查机会。已用 ${p.investigation} 次。</p></div><span class="camp-day">${icon('icon-time')} 战役第 ${p.days} / 25 天</span></div>
+      <div class="mission-grid">${cards}</div></section>${weaponRow()}${inventory}${forgeView()}${journal}`;
+  }
+  function forgeView() {
+    const p=profile();
+    if (!p.history.length) return '';
+    return `<section class="panel smithy">${head('加工屋','锻造后立即装备，可在下一次出发前更换。')}
+      <div class="inventory-columns">${p.weapons.map((w,i)=>{
+        const armor=p.equipment[i]?.armor||[], owned=p.equipment[i]?.owned||[];
+        return `<div><h3>${icon('icon-'+w)} ${titleText(w)}</h3>${Object.entries(C.armor).map(([key,item])=>{
+          const canForge=Object.entries(item.cost).every(([resource,n])=>(p.loot[i][resource]||0)>=n);
+          return `<article class="forge-row">${assetButton(item.asset,item.zh)}<div><b>${item.zh}</b><small class="en">${item.en}</small>
+            <p>${item.text}</p><div class="inline">${Object.entries(item.cost).map(([resource,n])=>amount(C.materials[resource].asset,n,C.materials[resource].zh)).join('')}</div>
+            ${owned.includes(key) ? button(armor.includes(key)?'换回初始防具':'装备','equip',[i,key],'small',!!data.run) :
+              button('锻造并装备','forge',[i,key],'small',!canForge||!!data.run)}</div></article>`;
+        }).join('')}</div>`;
+      }).join('')}</div></section>`;
+  }
+  function guideView() {
+    const g=guides[guidePage];
+    return `<section class="page-intro"><p class="eyebrow">HUNTER TRAINING</p><h1>新手教程</h1>
+      <p>先认熟桌上的组件，然后用两位猎人完成一段短狩猎。</p></section>
+      <section class="panel lesson">
+        <div class="lesson-path" aria-label="教程目录">${guides.map((guide,i)=>button(`<span>${i+1}</span> ${guide.title}`,'lesson',i,i===guidePage?'active':'')).join('')}</div>
+        <article class="lesson-detail">
+          <div class="lesson-visual">${image(g.asset,'lesson-art',g.title)}</div><div><p class="eyebrow">${esc(g.en)}</p><h2>${g.title}</h2><p class="lesson-body">${g.text}</p><div class="tip">${icon('icon-track')}${g.cue}</div>
+          <div class="inline">${button('上一节','lesson',guidePage-1,'small',guidePage===0)}${button('下一节','lesson',guidePage+1,'small',guidePage===guides.length-1)}</div></div>
+        </article>
+      </section><div class="panel training-launch"><div><h2>营地练习</h2><p>预设牌序与低血量目标，练习移动、出牌、闪避和回合结束。</p></div><div class="inline">
+      ${button(data.training?'继续练习':'开始练习','nav','practice','primary')}
+      ${data.training?button('重开练习','restart',undefined,'small'):''}
+      ${button(data.guide?'关闭随局提示':'开启随局提示','toggle-guide',undefined,'small')}
+      </div></div>`;
+  }
+  function statsForCard(c) {
+    const stats=[amount('icon-agility',c.agility,'敏捷')];
+    if (c.draw) stats.push(amount('icon-draw',c.draw,'抽取伤害牌'));
+    if (c.range) stats.push(amount('icon-range',c.range,'射程'));
+    if (c.break) stats.push(amount('icon-break',c.break,'破坏标记'));
+    if (c.combo) stats.push(amount('icon-combo',c.combo,'连击要求'));
+    return stats.join('');
+  }
+  function catalogCards() {
+    switch (catalogFilter) {
+      case 'monster': return [
+        ...Object.entries(C.missions).map(([rank,m])=>({...m,zh:`大凶豺龙 · ${rank} 星`,en:'Great Jagras Physiology',text:`生命 ${m.hp}，限时 ${m.time} 张时间牌。`})),
+        ...Object.values(C.behaviors).map(b=>({...b,text:behaviorText(b)})),
+      ];
+      case 'time': return Object.values(C.timeCards);
+      case 'kit': return [
+        ...Object.values(G.palicoes), ...Object.values(C.materials), ...Object.values(C.armor),
+        ...Object.values(C.parts).map(p=>({...p,text:p.effect})),
+      ];
+      default: {
+        const w=C.weapons[catalogFilter];
+        return [{asset:w.asset,zh:w.weapon,en:w.weaponEn,
+          text:`伤害牌 ${w.damage.map((n,i)=>`${i+1} 点 ×${n}`).join('，')}。`},
+          ...Object.values(w.cards),{asset:w.forge,zh:`${w.zh}锻造参考`,en:'Forge Reference'}];
+      }
+    }
+  }
+  function renderCatalogCards() {
+    const q=query.trim().toLowerCase();
+    const cards=catalogCards().filter(c=>`${c.zh} ${c.en} ${c.text||''}`.toLowerCase().includes(q));
+    return cards.length?cards.map(c=>`<article class="catalog-card">${assetButton(c.asset,c.zh)}<div class="catalog-copy"><h3>${zhEn(c)}</h3>
+      ${c.agility!==undefined?`<div class="inline card-key">${statsForCard(c)}</div>`:''}${c.text?`<p>${esc(c.text)}</p>`:''}</div></article>`).join(''):'<p class="empty">没有符合搜索条件的卡牌。</p>';
+  }
+  function catalogView() {
+    const filters=[...Object.entries(C.weapons).map(([key,w])=>[key,w.zh]),['monster','怪物'],['time','时间'],['kit','道具和标记']];
+    return `<section class="page-intro"><p class="eyebrow">FIELD GUIDE</p><h1>卡牌图鉴</h1><p>可按中文或实体英文牌名查找。点卡面放大。</p></section>
+      <div class="catalog-tools"><div class="inline">${filters.map(([key,label])=>button(label,'catalog-filter',key,catalogFilter===key?'active':'')).join('')}</div>
+      <input type="search" id="catalog-query" aria-label="查找卡牌" placeholder="搜索卡名或效果" value="${esc(query)}"></div>
+      <section class="catalog-grid" id="catalog-list" aria-label="卡牌">${renderCatalogCards()}</section>`;
+  }
+  function lootView(loot) {
+    const items=Object.entries(loot||{}).filter(([key,count])=>C.materials[key]&&count>0);
+    return items.length ? `<div class="loot-list">${items.map(([k,n])=>`<span class="loot-item" title="${esc(C.materials[k].en)}">${icon(C.materials[k].asset)} <span>${C.materials[k].zh}</span><b>×${n}</b></span>`).join('')}</div>` : `<p class="muted">${EMPTY}</p>`;
+  }
+  function originalLegend() {
+    return `<div class="map-legend">
+      <span>${icon('icon-start')} 起点</span><span>${icon('tile-c3e77d')} 灌木</span>
+      <span>${icon('icon-pond')} 水洼</span><span>${icon('icon-rock')} 岩石</span>
+    </div>`;
+  }
+  function board(s) {
+    const m=G.missionOf(s), p=s.pending, legal=G.moveChoices(s);
+    const enemy=s.enemy;
+    const target=enemy.target<2 ? enemy.target : null;
+    const centerX=n=>11.6+n*15.52;
+    const centerY=n=>10.53+n*15.47;
+    const elements=Array.from({length:36},(_,pos)=>{
+      const i=pos%6,j=Math.floor(pos/6), hunters=s.hunters.map((h,k)=>h.pos===pos?k:null).filter(k=>k!==null);
+      const isEnemy=enemy.pos===pos;
+      const terrain=G.bushes.includes(pos)?'tile-c3e77d':m.ponds.includes(pos)?'icon-pond':m.rocks.includes(pos)?'icon-rock':G.starts.includes(pos)?'icon-start':null;
+      const can=legal.includes(pos);
+      const ar=isEnemy?'怪物':hunters.map(k=>titleText(s.hunters[k].weapon)).join('和');
+      const markers=hunters.map(k=>`<span class="hunter-pin pin-${k} ${p.type==='dodge'&&target===k?'target':''}">${icon('icon-'+s.hunters[k].weapon)}<i>${k+1}</i></span>`).join('');
+      const enemyPin=isEnemy?`<span class="enemy-needle" style="--facing:${enemy.facing*45}deg" aria-hidden="true"></span><span class="enemy-pin">${icon('jagras-mark','大凶豺龙')}</span>`:'';
+      return `<button type="button" class="cell ${can?'valid':''} ${isEnemy?'enemy-cell':''}" style="--x:${centerX(i)}%;--y:${centerY(j)}%" data-act="game:cell" data-value="${pos}" aria-label="${G.cellName(pos)}${ar?' '+ar:''}" ${can?'':'disabled'}>
+        ${terrain?image(terrain,'terrain'):''}${enemyPin}${s.decoy===pos?`<span class="decoy-pin">${icon('board-04a64e')}</span>`:''}
+        ${hunters.length?`<span class="hunter-stack">${markers}</span>`:''}${can?`<span class="coord">${G.cellName(pos)}</span>`:''}
+      </button>`;
+    }).join('');
+    return `<section class="map-panel" aria-label="狩猎地图">
+      <div class="map-title"><strong>古代树森林</strong><span>${s.round?`第 ${s.round} 轮`:'布置棋盘'}</span></div>
+      <div class="board">${image('map','map-picture','古代树森林桌游地图')}${elements}</div>${originalLegend()}</section>`;
+  }
+  function behaviorText(b) {
+    const target=b.target==='near'?'最近':'最远';
+    const move=m=>m?`${C.names[m[0]]|| (m[0]==='left'?'左移':'右移')} ${m[1]} 格`:'';
+    const area=b.arcs?b.arcs.map(a=>C.names[a]).join('、'):'目标所在节点';
+    const strength=b.element?'水属性':'物理';
+    return `锁定${target}猎人。${b.before?move(b.before)+'。':''}在 ${b.range} 格内攻击${area}。${b.damage} 点${strength}伤害${b.status?'并可能造成'+C.names[b.status]:''}，闪避值 ${b.dodge}。${b.after?move(b.after)+'。':''}随后 ${b.turns} 次猎人行动，每次最多打 ${b.limit} 张。`;
+  }
+  function partList(s, allowed=null, timeBreak=false) {
+    return `<div class="part-list">${Object.entries(C.parts).map(([key,part])=>{
+      const p=s.enemy.parts[key];
+      const text=`${icon(part.asset)}<span class="part-text">${part.zh}<small>${part.arc.map(arc=>C.names[arc]).join(' / ')}</small></span>
+        ${amount('icon-armor',p.armor,'护甲')}${amount('icon-break',p.broken?'已破':`${p.hits}/${p.threshold}`,'部位破坏')}`;
+      return allowed ? button(text,'game:part',key,`part-button ${p.broken?'broken':''}`,!allowed.includes(key),part.effect) :
+        `<div class="part-plain ${p.broken?'broken':''}" title="${esc(part.effect)}">${text}</div>`;
+    }).join('')}</div>`;
+  }
+  function monsterInfo(s) {
+    const m=G.missionOf(s), b=G.behaviorOf(s);
+    const progress=Math.round(100*s.enemy.hp/m.hp);
+    const statuses=Object.entries(s.enemy.marks).filter(([,n])=>n>0);
+    return `<section class="panel quarry">
+      <div class="quarry-title">${image('jagras-mark','quarry-icon','大凶豺龙')}<div><h2>大凶豺龙 ${difficulty(s.rank)}</h2><span class="en">GREAT JAGRAS</span></div>
+        <button class="mini-card" data-act="view" data-value="${asJson([m.asset,'大凶豺龙生理卡'])}" title="查看生理卡">${icon('icon-cards')}<span>生理卡</span></button></div>
+      <div class="hp-line">${amount('icon-hp',`${s.enemy.hp} / ${m.hp}`,'怪物生命')}<div class="meter"><span style="width:${progress}%"></span></div></div>
+      ${partList(s)}
+      ${statuses.length || Object.keys(s.enemy.status).length ? `<div class="monster-status">${statuses.map(([k,n])=>amount('icon-'+k,n,C.names[k])).join('')}${Object.keys(s.enemy.status).map(k=>`<span>${icon('icon-'+k)}${C.names[k]}</span>`).join('')}</div>`:''}
+      ${b ? `<div class="behavior-slab">${assetButton(b.asset,b.zh,'beh-art')}<div><small class="en">行为牌</small><strong>${b.zh}</strong><small class="en">${b.en}</small></div></div>`:''}
+    </section>`;
+  }
+  function sessionHeading(s) {
+    const m=G.missionOf(s);
+    return `<div class="session-header">
+      <div class="session-title"><button class="back" type="button" data-act="nav" data-value="${asJson(page==='practice'?'guide':'home')}" aria-label="返回集会所">←</button>
+      <div><h1>${page==='practice'?'营地练习':'大凶豺龙'}</h1><div class="subtitle">${difficulty(s.rank)} ${m.zh} <span>${m.en}</span>${s.practice&&page!=='practice'?' · 自由狩猎':''}</div></div></div>
+      <div class="session-counters">${amount('icon-time',s.time.length,'剩余时间牌')}${amount('board-abddab',s.potions,'共享药水')}${amount('icon-faint',`${s.faints}/3`,'累计力尽')}${s.phase==='tracking'?amount('icon-track',s.tracks.length,'踪迹标记'):''}
+      ${button('提示','run-guide',undefined,s.guide?'active small':'small')}</div>
+    </div>`;
+  }
+  function history(s) {
+    return `<details class="panel history" ${s.phase==='tracking'?'':'open'}><summary>行动记录</summary>
+      <ol>${s.log.length?s.log.slice(0,14).map(line=>`<li>${esc(line)}</li>`).join(''):'<li>尚无行动记录。</li>'}</ol></details>`;
+  }
+  function trailSide(s) {
+    return `<aside class="trail-side"><div class="trail-preview">${image('map','mini-map','古代树森林桌游地图')}<div class="trail-preview-caption">${icon('jagras-mark')} 古代树森林</div></div>
+      <section class="panel trail-kit"><h3>${icon('icon-track')} 踪迹</h3>
+      <div class="track-strip">${s.tracks.length?s.tracks.map(t=>`<span title="${t.revealed?t.value:'未翻面'}">${icon(t.revealed?'track-'+t.value:'icon-track')}</span>`).join(''):'<span class="muted">尚未发现踪迹</span>'}</div>
+      <h3>${icon('icon-cards')} 取得的素材</h3>${lootView(s.hunters[0].loot)}</section>${history(s)}</aside>`;
+  }
+  function trailOptionSummary(o) {
+    const e=o.effects;
+    return [
+      e.time ? amount('icon-time',`−${e.time}`,'弃掉时间牌') : '',
+      e.tracks ? amount('icon-track',`+${e.tracks}`,'取得踪迹') : '',
+      e.spendTrack ? amount('icon-track',`−${e.spendTrack}`,'弃掉踪迹') : '',
+      e.potion ? amount('board-abddab',e.potion>0?`+${e.potion}`:e.potion,'药水') : '',
+      e.harm ? amount('icon-hp',`−${e.harm}`,'损失生命') : '',
+      ...Object.entries(e.loot||{}).map(([key,count])=>amount(C.materials[key].asset,`+${count}`,C.materials[key].zh)),
+      e.red ? amount('icon-time-red',1,C.timeCards[e.red].zh) : '',
+    ].join('');
+  }
+  function routeView(s) {
+    const p=s.pending;
+    let title='', eyebrow='GATHERING PHASE', text='', actions='';
+    if (p.type==='palico-setup') {
+      title='挑选随行艾露猫';
+      eyebrow='PALICO SETUP';
+      text=`为${titleText(s.hunters[p.hunter].weapon)}猎人从两张牌里选一张。每只艾露猫的能力在狩猎中只能用一次。`;
+      actions=`<div class="palico-select">${p.offers.map(id=>{
+        const cat=G.palicoes[id];
+        return `<article>${assetButton(cat.asset,cat.zh)}<p>${cat.text}</p>${button(zhEn(cat),'game:palico-pick',id,'primary')}</article>`;
+      }).join('')}</div>`;
+    } else if (p.type==='barter') {
+      title='商贩的交换';
+      text=`选择三份交出的素材。已选 ${p.choices.length} / 3。`;
+      actions=`<div class="inline">${s.hunters.flatMap((h,i)=>Object.entries(h.loot).filter(([,n])=>n>0).map(([key,n])=>{
+        const left=n-p.choices.filter(([j,k])=>i===j && k===key).length;
+        return button(`${icon(C.materials[key].asset)} ${titleText(h.weapon)} · ${C.materials[key].zh} ×${left}`,'game:payment',[i,key],'small',left<=0||p.choices.length>=3);
+      })).join('')}</div><div class="inline">${button('交换','game:pay',undefined,'primary',p.choices.length!==3)}${button('返回','game:cancel')}</div>`;
+    } else if (p.type==='trail-offer') {
+      title='翻开的踪迹';
+      text='点选要保留的标记。其余会回到供应区。';
+      actions=`<div class="inline">${p.offered.map((v,i)=>button(icon('track-'+v,`${v} 点`),'toggle',i,`track-button ${selections.has(i)?'selected':''}`)).join('')}</div>
+        ${button(`保留所选踪迹（${selections.size}）`,'selected:tracks',undefined,'primary')}`;
+    } else {
+      const node=C.trail[s.entry];
+      title=node.title;
+      text=node.text;
+      eyebrow=`任务书 · 条目 ${s.entry}`;
+      actions=p.type==='encounter' ? button('翻开踪迹并进入狩猎','game:hunt',undefined,'primary') :
+        `<div class="trail-options">${node.options.map((o,i)=>button(`<span>${o.text}<small>前往 ${o.to}</small></span><span class="option-cost">${trailOptionSummary(o)}</span>`,
+          'game:trail',i,'trail-option',!G.canTake(s,o.requires),'按任务书选项结算。')).join('')}</div>`;
+    }
+    return `<div class="trail-layout"><article class="panel story">
+      <div class="story-art">${image('hero','hero-cover')}${icon('jagras-mark')}</div>
+      <div class="story-content"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2><p class="story-text">${text}</p>
+      ${s.guide?`<p class="tip">${icon('icon-track')} 追踪阶段先读选项成本。弃掉的时间牌不会触发其效果。</p>`:''}
+      ${actions}</div></article>${trailSide(s)}</div>`;
+  }
+  function turnDescription(p,s) {
+    return {
+      place:'选一个有起点标记的格，可与搭档同格。', revive:'选一个起点。该猎人带着满血回到棋盘。',
+      'enemy-choice':'多个格子符合怪物移动条件。挑选其中一个。',
+      displace:'怪物进入猎人的节点。点击前方高亮格闪开，无需打出手牌。',
+      decoy:'把守护大盾摆在当前格或相邻格。它会留到下次怪物回合末。',
+      move:`在棋盘上选择相邻高亮格，剩余最多 ${p.left} 格。`,
+      'select-hunter':`接下来还可行动 ${s.remainingTurns} 次。选一位标记正面朝上的猎人。`,
+      hunter:s.turn?.expired?'这张牌结束行动阶段。翻时间牌结束当前回合。':
+        '你可以先免费步行一次。出牌和准备行动同回合只能选一类。',
+      part:'只显示目前扇区可选的部位。射程按棋盘节点计算。',
+      time:'已翻转猎人标记并弃置最右耐力牌。点手牌可弃掉，再确认补牌和结算。',
+      stun:'选一张手牌背面放上耐力板。', paralysis:'选择要弃掉的手牌，直到剩两张。',
+      feint:`任选耐力格弃牌，还可弃 ${p.left} 张。`, 'discard-self':'按牌面，你也可以马上从耐力板弃置这张牌。',
+      'time-discard':p.all?'可清空所有耐力格。':'从任意耐力格额外弃一张。',
+      'time-break':'选择一个尚未破坏的怪物部位，放一枚破坏标记。',
+      'escape-rest':'怪物暂时撤退。该猎人可以磨利，也可以消耗共享药水。',
+      'palico-heal':'点选 2 格内一名猎人，使其恢复全部生命。',
+    }[p.type] || '';
+  }
+  function commandPanel(s) {
+    const p=s.pending, h=s.hunters[p.hunter ?? s.turn?.index], turn=s.turn;
+    let name='', desc=turnDescription(p,s), actions='';
+    const game=(label,k,v,cls,disabled=false)=>button(label,`game:${k}`,v,cls,disabled);
+    switch (p.type) {
+      case 'place': case 'revive': case 'displace':
+        name=`${titleText(h.weapon)} · ${{place:'布置',revive:'返回战场',displace:'让出节点'}[p.type]}`;
+        break;
+      case 'enemy-choice': name='决定怪物移动'; break;
+      case 'monster-reveal': {
+        const b=G.behaviorOf(s);
+        const target=s.enemy.target===2?'守护大盾':s.enemy.target===null?'没有猎人在棋盘上':
+          titleText(s.hunters[s.enemy.target].weapon);
+        name=b.zh;
+        desc=s.enemy.hadStatus.sleep?'怪物处于睡眠。此次只结算猎人回合和出牌上限。':
+          `当前目标 · ${target}。${behaviorText(b)}`;
+        actions=game('结算行为','monster',undefined,'primary');
+        break;
+      }
+      case 'dodge': {
+        const damage=G.currentDamage(s,h);
+        const agility=[...selections].reduce((n,i)=>n+(G.cardOf(h,h.hand[i])?.agility||0),0);
+        name=`${titleText(h.weapon)} · 闪避判定`;
+        desc=`点选要背面打出的手牌。闪避需要 ${p.dodge} 点敏捷，当前选择 ${agility} 点。剩余 ${5-h.stamina.length} 个耐力格。`;
+        actions=`${button('闪避','selected:dodge',undefined,'primary',!!h.status.sleep||agility<p.dodge||(selections.size+h.stamina.length>5))}
+          ${game(`承受 ${damage.value} 点${damage.physical?'物理':'水属性'}伤害`,'take-hit',undefined,'bordered')}
+          ${h.weapon==='great'&&!h.blockArmor&&h.hand.includes('block')?game('使用大剑防御','block',h.hand.indexOf('block'),'small'):''}`;
+        break;
+      }
+      case 'select-hunter':
+        name='选择行动的猎人';
+        actions=s.hunters.map((h,i)=>game(`${icon('icon-'+h.weapon)} ${titleText(h.weapon)}${h.pos===null?' · 在营地':''}`,'hunter',i,'primary',!h.ready)).join('');
+        break;
+      case 'hunter': {
+        name=`${titleText(h.weapon)} · 猎人回合`;
+        const c=G.cardOf(h,h.hand[selectedCard]);
+        const attackReason=c?G.cardReason(s,selectedCard):'';
+        const item=`${icon('board-abddab')} 喝药`;
+        actions=`${c?`<div class="card-selected-copy"><strong>${c.zh}</strong><span class="en">${c.en}</span><div class="inline card-key">${statsForCard(c)}</div>${c.text?`<p>${esc(c.text)}</p>`:''}${attackReason?`<p class="muted">${attackReason}</p>`:''}</div>`:''}
+          <div class="inline main-actions">${c?game('打出此牌','attack',selectedCard,'primary',!!attackReason):''}
+          ${game('步行','walk',undefined,'small',turn.walked||turn.expired)}
+          ${G.missionOf(s).rocks.includes(h.pos)?game('岩石步行','rock',undefined,'small',turn.rock||turn.expired):''}
+          ${c?game('用此牌冲刺','sprint',selectedCard,'small',turn.expired||!c.agility||!!h.status.sleep||h.stamina.length>=5):''}
+          ${game(`${icon('icon-sharpen')} 磨利`,'sharpen',undefined,'small',turn.mode==='fight'&&!turn.mixed||turn.sharpen||turn.expired||!h.damageDiscard.length)}
+          ${game(item,'potion',undefined,'small',turn.mode==='fight'&&!turn.mixed||turn.potion||turn.expired||!s.potions)}
+          ${h.palico?game(`${icon('board-04a64e')} ${G.palicoes[h.palico].zh}`,'palico',undefined,'small',turn.expired||!G.canPalico(h)||(h.palico==='flash'&&G.distance(h.pos,s.enemy.pos)>2)):''}
+          ${G.isArmored(h,'helm')?game(`${icon('jagras-armor-helm')} 快吃`,'fast-eating',undefined,'small',turn.expired||h.helmUsed):''}
+          ${game('结束回合','end',undefined,turn.expired?'primary':'bordered')}</div>`;
+        break;
+      }
+      case 'move':
+        name=keyByMode[p.purpose]||keyByMode.walk;
+        actions=game(p.moved?'停在这里':'跳过移动','move-done',undefined,'small',!G.moveDone(s));
+        break;
+      case 'part':
+        name='选择要攻击的部位';
+        actions=partList(s,p.parts);
+        break;
+      case 'time': {
+        const c=C.timeCards[s.timeCard];
+        name=`时间牌 · ${c.zh}`;
+        actions=`<div class="effect-brief">${assetButton(c.asset,c.zh)}<p>${c.text}</p></div>${game('补牌并结算','time-resolve',undefined,'primary')}`;
+        break;
+      }
+      case 'stun': name=`${titleText(h.weapon)} · 晕厥`; break;
+      case 'paralysis': name=`${titleText(h.weapon)} · 麻痹`; break;
+      case 'feint': case 'time-discard':
+        name=p.type==='feint'?'结算佯攻':'恢复耐力';
+        actions=p.all?game('清空耐力板','clear',undefined,'primary'):
+          h.stamina.map((slot,i)=>game(`格 ${i+1} · ${slot.up?G.cardOf(h,slot.id).zh:'背面牌'}`,'discard-slot',i,'small')).join('');
+        actions+=game('跳过','skip',undefined,'small');
+        break;
+      case 'discard-self':
+        name='处理留在耐力板上的牌';
+        actions=game('留在耐力板','keep',undefined,'small')+game('马上弃掉','discard',undefined,'small');
+        break;
+      case 'time-break':
+        name='爆破影响';
+        actions=partList(s,p.parts)+game('跳过','skip',undefined,'small');
+        break;
+      case 'escape-rest':
+        name=`${titleText(h.weapon)} · 整备`;
+        actions=game('磨利','sharpen',undefined,'small',p.sharp||!h.damageDiscard.length)+
+          game('喝药','potion',undefined,'small',p.drank||!s.potions||h.pos===null)+game('继续','skip',undefined,'primary');
+        break;
+      case 'palico-heal':
+        name='蜜虫吸引香';
+        actions=s.hunters.map((other,i)=>game(titleText(other.weapon),'heal',i,'small',other.pos===null||G.distance(other.pos,h.pos)>2)).join('')+game('取消','cancel',undefined,'small');
+        break;
+      default: name='狩猎';
+    }
+    if (['dodge','stun','paralysis','time'].includes(p.type) && h.hand.length)
+      actions+=button('看手牌','see-hand',p.hunter,'small jump-hand');
+    return `<section class="panel command" aria-labelledby="current-action"><h2 id="current-action">${name}</h2>
+      ${desc?`<p class="command-desc">${desc}</p>`:''}<div class="command-actions">${actions}</div></section>`;
+  }
+  function handMode(s,i) {
+    const p=s.pending;
+    if (p.type==='hunter' && s.turn.index===i) return 'card-select';
+    if (p.hunter!==i) return null;
+    if (p.type==='dodge') return 'toggle';
+    if (p.type==='stun'||p.type==='paralysis') return 'game:status-card';
+    if (p.type==='time') return 'game:time-discard-hand';
+    return null;
+  }
+  function hunterPanel(s,h,i) {
+    const w=G.weaponOf(h), mode=handMode(s,i);
+    const active=(s.pending.hunter ?? s.turn?.index)===i;
+    const canJump=mode && !['hunter','time'].includes(s.pending.type);
+    const status=Object.keys(h.status).map(key=>`<span>${icon('icon-'+key)}${C.names[key]}</span>`).join('');
+    const armor=G.hunterArmor(h);
+    const mat=`<div class="stamina" role="list" aria-label="耐力板">
+      ${Array.from({length:5},(_,k)=>{
+        const slot=h.stamina[k], c=slot?G.cardOf(h,slot.id):null;
+        return c?`<div class="stamina-slot ${slot.up?'face-up':'face-down'}" role="listitem">
+          ${assetButton(slot.up?c.asset:'card-back',slot.up?c.zh:'背面牌')}<small>${k+1}</small></div>`:
+          `<div class="stamina-slot empty-slot" role="listitem" aria-label="空耐力格 ${k+1}"><span>${k+1}</span></div>`;
+      }).join('')}</div>`;
+    const cards=`<div class="hand" role="list" aria-label="${w.zh}的手牌">${h.hand.map((id,idx)=>{
+      const c=G.cardOf(h,id);
+      const chosen=mode==='toggle'?selections.has(idx):mode==='card-select'&&selectedCard===idx;
+      const action=mode||'view';
+      return `<div class="hand-card ${chosen?'picked':''}" role="listitem">
+        <button type="button" class="hand-select" data-act="${action}" data-value="${asJson(mode?idx:[c.asset,c.zh])}" aria-label="${esc(c.zh)} ${esc(c.en)}" ${mode==='toggle'||mode==='card-select'?`aria-pressed="${!!chosen}"`:''}>${image(c.asset,'card-face',c.zh)}
+        <span>${c.zh}</span></button><button class="zoom" type="button" data-act="view" data-value="${asJson([c.asset,c.zh])}" aria-label="放大 ${c.zh}">＋</button>
+      </div>`;
+    }).join('')||'<p class="muted">手牌已空</p>'}</div>`;
+    return `<section class="panel hunter-panel ${active?'active-hunter':''} ${canJump?'needs-card':''}" id="hunter-${i}">
+      <div class="hunter-head"><span class="hunter-crest crest-${i}">${icon('icon-'+h.weapon)}</span><div><h3>${w.zh} <span>${i+1}</span></h3><p class="en">${w.en}</p></div>
+      <div class="hunter-stats">${amount('icon-hp',`${h.hp}/8`,'猎人生命')}${amount('icon-armor',armor,'物理护甲')}
+        ${amount('threat-'+h.threat,h.ready?'':'背面','威胁值与行动状态')}${amount('icon-draw',h.damageDeck.length,'伤害牌剩余')}
+      </div></div>
+      ${status?`<div class="monster-status">${status}</div>`:''}
+      <div class="hunter-board-label"><span>耐力板</span><button data-act="view" data-value="${asJson([w.mat,`${w.zh}耐力板`])}">实体板面</button></div>${mat}
+      ${s.lastHit&&active?`<div class="damage-result" aria-label="上次攻击伤害">${s.lastHit.cards.map(n=>icon('damage-'+n,`${n} 点伤害牌`)).join('')}<span>${C.parts[s.lastHit.part].zh} · ${s.lastHit.total} 点伤害</span></div>`:''}
+      <div class="hunter-board-label"><span>手牌 ${h.hand.length}/5</span><small>抽牌 ${h.attackDeck.length} · 弃牌 ${h.attackDiscard.length}</small></div>${cards}</section>`;
+  }
+  function huntTips(s) {
+    if (!s.guide) return '';
+    const p=s.pending;
+    const hint=p.type==='hunter'&&!s.goalStats.attacks&&page==='practice'?
+      '先点手中的「肩撞」再选「打出此牌」。在棋盘上选 C4 或 D4，然后攻击头部。':
+      p.type==='dodge'?'先在对应猎人的手牌里点选敏捷足够的一组牌。成功闪避后可移动，选择「停在这里」也可以。':
+      p.type==='time'?'要换手牌就点它们。点「补牌并结算」后再看时间牌的额外效果。':
+      p.type==='hunter'&&s.goalStats.attacks?'下一次行动可练磨利。它必须在本回合打出攻击牌之前使用。':
+      p.type==='monster-reveal'?'查看行为牌最右两格。蓝色图标给猎人回合次数，下面的数字给出牌限制。':
+      '高亮节点是当前合法的位置。点击卡牌右上角可以放大。';
+    return `<p class="tip contextual-tip">${icon('icon-track')}${hint}</p>`;
+  }
+  function huntView(s) {
+    return `${huntTips(s)}<div class="hunt-layout">${board(s)}${commandPanel(s)}${monsterInfo(s)}
+      <div class="hands-grid">${s.hunters.map((h,i)=>hunterPanel(s,h,i)).join('')}</div></div>${history(s)}`;
+  }
+  function resultView(s) {
+    const result=s.finished;
+    const training=page==='practice';
+    const rewardHunter=G.rewardTarget(s);
+    const dice=rewardHunter<0?[]:result.rolls[rewardHunter];
+    const sum=[...selections].reduce((n,i)=>n+(dice[i]||0),0);
+    const reward=C.materials[C.rewards[sum]];
+    const diceView=rewardHunter<0?'':`<section class="reward-panel">
+      <h3>${titleText(s.hunters[rewardHunter].weapon)} · 分配报酬骰</h3><p>点选一个骰子，或把几个骰子的点数相加。每次换一份素材。</p>
+      <div class="dice">${dice.map((value,i)=>button(String(value),'toggle',i,`die ${selections.has(i)?'active':''}`)).join('')}</div>
+      ${button(reward?`${icon(reward.asset)} 兑换 ${reward.zh}`:sum?'合计超过 12 点':'选择报酬骰','selected:reward',undefined,'primary',!reward)}
+      <button class="plain-action" data-act="view" data-value="${asJson(['jagras-reward','大凶豺龙实体报酬表'])}">查看实体报酬表</button></section>`;
+    return `<article class="panel result"><div class="result-seal">${icon(result.win?'jagras-mark':'icon-faint')}</div>
+      <p class="eyebrow">${training?'训练结算':result.win?'QUEST COMPLETE':'QUEST ENDED'}</p>
+      <h2>${esc(result.reason)}</h2><p>${training?'可重新进入练习，也可以回到任务板开始完整狩猎。':`经历 ${s.round} 轮，累计力尽 ${s.faints} 次。`}</p>
+      ${result.broken.length?`<div class="inline broken-result">${result.broken.map(key=>`<span class="loot-item">${icon(C.parts[key].asset)}${C.parts[key].zh}已破坏</span>`).join('')}</div>`:''}
+      ${result.win&&!training?`<div class="inventory-columns">${s.hunters.map((h,i)=>`<div><h3>${icon('icon-'+h.weapon)} ${titleText(h.weapon)} · 狩猎报酬</h3>${lootView(result.drops[i])}</div>`).join('')}</div>`:''}
+      ${diceView}
+      <div class="inline result-actions">${button(training?'回教程':'返回集会所','finish',undefined,'primary',rewardHunter>=0)}
+      ${training?button('再练一次','restart',undefined,'small'):''}</div></article>${history(s)}`;
+  }
+  function render() {
+    let html;
+    if (page==='home') html=homeView();
+    else if (page==='guide') html=guideView();
+    else if (page==='catalog') html=catalogView();
+    else {
+      const s=session();
+      const phase=s?.phase;
+      const view=phase==='tracking'?routeView(s):phase==='hunting'?huntView(s):resultView(s);
+      html=sessionHeading(s)+view;
+    }
+    app.innerHTML=shell(html);
+    updatePreloadStatus();
+  }
+  function applyGame(command,value) {
+    const s=session();
+    const before=s.pending.type;
+    if (!G.dispatch(s,command,value)) return;
+    const after=s.pending.type;
+    if (before!==after || command==='block' || command==='reward') selections.clear();
+    if (before!==after || command==='time-discard-hand') selectedCard=null;
+    const phaseChange=previousPhase!==null&&previousPhase!==s.phase;
+    previousPhase=s.phase;
+    save();
+    render();
+    if (phaseChange) window.scrollTo(0,0);
+    else if (before!==after && ['move','place','enemy-choice','displace','revive','decoy'].includes(after))
+      revealElement('.board');
+    else if (before!==after && ['part','time','discard-self','feint','select-hunter','monster-reveal','dodge'].includes(after))
+      revealElement('.command');
+  }
+  function revealElement(selector) {
+    const element=document.querySelector(selector);
+    if (!element) return;
+    const bounds=element.getBoundingClientRect();
+    if (bounds.top<80 || bounds.top+Math.min(bounds.height,100)>window.innerHeight)
+      element.scrollIntoView({block:'start'});
+  }
+  function exportSave() {
+    const contents=JSON.stringify(data,null,2);
+    if (window.HuntNative?.exportSave) { window.HuntNative.exportSave(contents); return; }
+    const url=URL.createObjectURL(new Blob([contents],{type:'application/json'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='ancient-forest-save.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    notify('已导出存档。');
+  }
+  function loadImport(contents) {
+    try {
+      const d=JSON.parse(contents);
+      if (d?.version!==1 || !Array.isArray(d.profile?.weapons) ||
+          d.profile.weapons.length!==2 || new Set(d.profile.weapons).size!==2 ||
+          !d.profile.weapons.every(key=>Object.hasOwn(C.weapons,key)) ||
+          !Array.isArray(d.profile.loot)||!Array.isArray(d.profile.equipment)||
+          !Array.isArray(d.profile.cleared)||!Array.isArray(d.profile.history)||
+          [d.run,d.training].some(s=>s&&(s.version!==1||!s.pending||!C.missions[s.rank]||s.hunters?.length!==2||
+            s.hunters.some(h=>!Object.hasOwn(C.weapons,h.weapon))))) throw Error('存档格式无效');
+      if (!window.confirm('导入会覆盖当前设备的进度。继续导入？')) return;
+      data=d;
+      roster=[...profile().weapons];
+      go(d.run?'game':'home');
+      notify('已导入存档。');
+    } catch (error) {
+      notify('无法读取这份存档。');
+    }
+  }
+  window.huntImport = loadImport;
+  window.huntBack = () => {
+    if (dialog.open) { dialog.close(); return true; }
+    if (page==='home') return false;
+    go(page==='practice'?'guide':'home');
+    return true;
+  };
+  function handle(action,value) {
+    if (action.startsWith('game:')) { applyGame(action.slice(5),value); return; }
+    if (action.startsWith('selected:')) { applyGame(action.slice(9),[...selections]); return; }
+    switch (action) {
+      case 'nav': go(value); return;
+      case 'start': startRank(value); return;
+      case 'free': freeRank(value); return;
+      case 'finish': returnHome(session()); return;
+      case 'lesson': guidePage=value; break;
+      case 'view': showArt(...value); return;
+      case 'close': dialog.close(); return;
+      case 'export': exportSave(); return;
+      case 'preload-art': void preloadArt(); return;
+      case 'import':
+        if (window.HuntNative?.importSave) { window.HuntNative.importSave(); return; }
+        document.getElementById('import-file').click();
+        return;
+      case 'roster-tab': selectedHunter=value; break;
+      case 'roster-weapon': roster[selectedHunter]=value; break;
+      case 'forge': case 'equip': {
+        const [i,key]=value;
+        const p=profile(), gear=p.equipment[i], item=C.armor[key];
+        if (data.run || !gear || !item) return;
+        gear.owned ??= [];
+        gear.armor ??= [];
+        if (action==='forge') {
+          if (gear.owned.includes(key)||!Object.entries(item.cost).every(([resource,n])=>(p.loot[i][resource]||0)>=n)) return;
+          for (const [resource,n] of Object.entries(item.cost)) p.loot[i][resource]-=n;
+          gear.owned.push(key); gear.armor.push(key);
+        } else {
+          if (!gear.owned.includes(key)) return;
+          if (gear.armor.includes(key)) gear.armor=gear.armor.filter(slot=>slot!==key);
+          else gear.armor.push(key);
+        }
+        save();
+        break;
+      }
+      case 'apply-roster':
+        if (profile().days && !window.confirm('用新搭档重新开始大凶豺龙进度？')) return;
+        data.profile=defaultState().profile;
+        data.profile.weapons=[...roster];
+        save();
+        break;
+      case 'restart':
+        data.training=G.tutorialRun();
+        go('practice');
+        return;
+      case 'toggle-guide':
+        data.guide=!data.guide;
+        if (data.run) data.run.guide=data.guide;
+        save();
+        break;
+      case 'run-guide':
+        session().guide=!session().guide;
+        save();
+        break;
+      case 'catalog-filter': catalogFilter=value; query=''; break;
+      case 'toggle':
+        if (selections.has(value)) selections.delete(value);
+        else selections.add(value);
+        break;
+      case 'see-hand':
+        document.getElementById(`hunter-${value}`)?.scrollIntoView({block:'start'});
+        return;
+      case 'card-select':
+        selectedCard=selectedCard===value?null:value;
+        break;
+      default: return;
+    }
+    render();
+    if (action==='card-select'||(action==='toggle'&&session()?.pending.type==='dodge'))
+      revealElement('.command');
+  }
+
+  document.addEventListener('click',event=>{
+    if (event.target===dialog) { dialog.close(); return; }
+    const settings=app.querySelector('.settings[open]');
+    if (settings && !settings.contains(event.target)) settings.open=false;
+    const clicked=event.target.closest('[data-act]');
+    if (!clicked || clicked.disabled) return;
+    const action=clicked.dataset.act;
+    const value=clicked.dataset.value===undefined?undefined:JSON.parse(clicked.dataset.value);
+    handle(action,value);
+  });
+  document.addEventListener('input',event=>{
+    if (event.target.id!=='catalog-query') return;
+    query=event.target.value;
+    document.getElementById('catalog-list').innerHTML=renderCatalogCards();
+  });
+  document.addEventListener('change',async event=>{
+    if (event.target.id==='art-preload-option') {
+      preloadEnabled=event.target.checked;
+      try { localStorage.setItem(preloadKey,preloadEnabled?'1':'0'); } catch (error) { /* Current session still uses the selection. */ }
+      updatePreloadStatus();
+      if (preloadEnabled) void preloadArt();
+      return;
+    }
+    if (event.target.id!=='import-file') return;
+    const file=event.target.files[0];
+    if (file && file.size<=1024*1024) loadImport(await file.text());
+    else if (file) notify('存档文件过大。');
+    event.target.value='';
+  });
+  render();
+  if (preloadEnabled) void preloadArt();
+})();
+</script>
+</body>
+</html>

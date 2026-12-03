@@ -1,0 +1,17 @@
+{
+  "name": "Ancient Forest",
+  "image": "mcr.microsoft.com/devcontainers/python:3.3.4-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "古代树森林",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "sh .devcontainer/start-site.sh",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}
